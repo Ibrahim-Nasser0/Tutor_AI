@@ -1,0 +1,3393 @@
+{
+  "schema_version": "1.0.0",
+  "institution_bylaw_id": "scu_science_credit_hours",
+  "total_courses": 124,
+  "courses": [
+    {
+      "course_code": "500",
+      "title_ar": "مقدمة في علم الجودة",
+      "credit_hours": 0,
+      "credits_verified": true,
+      "department": "QUALITY",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "CH101",
+      "title_ar": "كيمياء عامة (1)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "CH",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. إيمان حسين"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "CH102",
+      "title_ar": "كيمياء عامة (2)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "CH",
+      "default_prerequisites": [
+        "CH101"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. أحمد أبو المجد",
+        "د. هويدا إبراهيم"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE101",
+      "title_ar": "جيولوجيا طبيعية (عمليات داخلية) - جيولوجيا تاريخية",
+      "credit_hours": 2,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE104",
+      "title_ar": "خرائط ومساحة جيولوجية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT103",
+      "title_ar": "رياضيات عامة (1)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.5,
+        "data_science": 0.5,
+        "game_dev": 0.45
+      },
+      "doctors_observed_s2_2026": [
+        "د. محمد أبو الحمد"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. أسماء عادل",
+        "م. هبة عاشور"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT104",
+      "title_ar": "رياضيات عامة (2)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT103"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.6,
+        "data_science": 0.55,
+        "game_dev": 0.5
+      },
+      "doctors_observed_s2_2026": [
+        "د. آية علي",
+        "د. نصر مصطفى"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. علياء أحمد",
+        "م. هبة عاشور"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT211",
+      "title_ar": "ديناميكا 1",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Appears in raw Level 1 export despite 200-level code"
+      ]
+    },
+    {
+      "course_code": "MT305",
+      "title_ar": "الجبر المجرد 1",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Raw Level 1 export lists MT305 (300-level code) as mandatory; verify canonical level"
+      ]
+    },
+    {
+      "course_code": "MT424",
+      "title_ar": "موضوعات مختارة في الرياضيات 2",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. رضوى",
+        "د. عبد الجواد أبو الفضل"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Raw Level 1 export lists MT424 (400-level code) as mandatory; verify canonical level"
+      ]
+    },
+    {
+      "course_code": "PH101",
+      "title_ar": "فيزياء عامة (1)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "PH",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. كرم عدلي"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "PH102",
+      "title_ar": "فيزياء عامة (2)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "PH",
+      "default_prerequisites": [
+        "PH101"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. السيد عبد المحسن"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "UN01",
+      "title_ar": "لغة إنجليزية",
+      "credit_hours": 2,
+      "credits_verified": true,
+      "department": "UN",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "UN02",
+      "title_ar": "حقوق الإنسان",
+      "credit_hours": 2,
+      "credits_verified": true,
+      "department": "UN",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. محمد مسعد"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "UN03",
+      "title_ar": "حاسب آلي",
+      "credit_hours": 2,
+      "credits_verified": true,
+      "department": "UN",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "mobile": 0.25,
+        "frontend": 0.25,
+        "backend": 0.25
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "UN08",
+      "title_ar": "قضايا مجتمعية",
+      "credit_hours": 0,
+      "credits_verified": true,
+      "department": "UN",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "BT101",
+      "title_ar": "تقسيم مملكة نباتية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "BT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Normalized from BT101-"
+      ]
+    },
+    {
+      "course_code": "BT102",
+      "title_ar": "شكل ظاهري وأجنة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "BT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "BT109",
+      "title_ar": "نباتات اقتصادية وطبية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "BT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE102",
+      "title_ar": "الجيومورفولوجيا",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE103",
+      "title_ar": "علم البلورات والمعادن",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE105",
+      "title_ar": "علم الحفريات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE106",
+      "title_ar": "مقدمة في علم الصخور",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE107",
+      "title_ar": "الجيولوجيا الطبيعية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE108",
+      "title_ar": "مقدمة في علم المعادن والصخور",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GP101",
+      "title_ar": "مبادئ الجيوفيزياء",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GP",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GP102",
+      "title_ar": "جيوفيزياء تثاقلية ومغناطيسية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GP",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MR101",
+      "title_ar": "مقدمة في علوم البحار",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MR",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MR102",
+      "title_ar": "علم البحار والمحيطات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MR",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MR103",
+      "title_ar": "ثروة بحرية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MR",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MR104",
+      "title_ar": "بيولوجيا بحرية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MR",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT101",
+      "title_ar": "الجبر",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.45,
+        "problem_solving": 0.55,
+        "cybersecurity": 0.4
+      },
+      "doctors_observed_s2_2026": [
+        "د. أسماء عرابي"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. جودة محمود",
+        "م. علياء أحمد"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT105",
+      "title_ar": "ميكانيكا عامة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. سوزان علي"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م آية علي"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT131",
+      "title_ar": "إحصاء رياضي",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.85,
+        "ai_ml": 0.7
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT162",
+      "title_ar": "مبادئ البرمجة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "problem_solving": 0.9,
+        "backend": 0.7,
+        "mobile": 0.7,
+        "frontend": 0.65,
+        "fullstack": 0.7,
+        "embedded_iot": 0.75,
+        "ai_ml": 0.65
+      },
+      "doctors_observed_s2_2026": [
+        "د. محمود العرباوي"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م نجوى رضا",
+        "م.م هبة عاشور"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT207",
+      "title_ar": "تحليل المتجهات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "game_dev": 0.75,
+        "ai_ml": 0.5
+      },
+      "doctors_observed_s2_2026": [
+        "د. هالة سعد"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م أسماء صميدة",
+        "م.م أسماء عادل"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT311",
+      "title_ar": "دوال خاصة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "PH201",
+      "title_ar": "موجات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "PH",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "ZL101",
+      "title_ar": "تقسيم المملكة الحيوانية (لافقاريات 1)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "ZL",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "ZL103",
+      "title_ar": "أساسيات علم الخلية والأنسجة والأجنة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "ZL",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "ZL104",
+      "title_ar": "تقسيم المملكة الحيوانية (حبليات)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "ZL",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "ZL108",
+      "title_ar": "حيوان عام",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "ZL",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "UN04",
+      "title_ar": "تاريخ وفلسفة العلوم",
+      "credit_hours": 2,
+      "credits_verified": true,
+      "department": "UN",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "UN05",
+      "title_ar": "ثقافة إسلامية",
+      "credit_hours": 2,
+      "credits_verified": true,
+      "department": "UN",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. محمد العملة"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Raw export marks required count 2 while sibling UNOP courses mark 1; confirm UNOP quota"
+      ]
+    },
+    {
+      "course_code": "UN06",
+      "title_ar": "مبادئ الإدارة والمحاسبة",
+      "credit_hours": 2,
+      "credits_verified": true,
+      "department": "UN",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "UN07",
+      "title_ar": "مصادر الطاقة وتلوث البيئة",
+      "credit_hours": 2,
+      "credits_verified": true,
+      "department": "UN",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. كمال عودة"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT201",
+      "title_ar": "جبر خطي وهندسة 1",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.85,
+        "data_science": 0.75,
+        "game_dev": 0.8
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT202",
+      "title_ar": "جبر خطي وهندسة 2",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT201"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.85,
+        "data_science": 0.75,
+        "game_dev": 0.85
+      },
+      "doctors_observed_s2_2026": [
+        "د. نجوى رستم"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. آية علي",
+        "م. أسماء عادل"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT203",
+      "title_ar": "الرياضيات المتقطعة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "problem_solving": 0.9,
+        "cybersecurity": 0.7,
+        "backend": 0.55
+      },
+      "doctors_observed_s2_2026": [
+        "د. أسماء عرابي"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. جودة محمود"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT206",
+      "title_ar": "التحليل الرياضي 1",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT104"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.55,
+        "data_science": 0.55
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT210",
+      "title_ar": "المعادلات التفاضلية العادية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT104"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.5,
+        "ai_ml": 0.45
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT212",
+      "title_ar": "استاتيكا",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT215",
+      "title_ar": "التحليل الرياضي 2",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT206"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.55,
+        "data_science": 0.55
+      },
+      "doctors_observed_s2_2026": [
+        "د. أمل السيد"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. آية علي",
+        "م. جودة محمود"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT231",
+      "title_ar": "مقدمة نظرية الاحتمالات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.9,
+        "ai_ml": 0.85,
+        "cybersecurity": 0.45
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT261",
+      "title_ar": "لغة برمجة 1",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "problem_solving": 0.92,
+        "backend": 0.75,
+        "mobile": 0.75,
+        "fullstack": 0.75,
+        "embedded_iot": 0.8,
+        "game_dev": 0.7
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT263",
+      "title_ar": "البرمجة الموجهة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT261"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "backend": 0.85,
+        "mobile": 0.85,
+        "fullstack": 0.85,
+        "game_dev": 0.8,
+        "qa_testing": 0.6
+      },
+      "doctors_observed_s2_2026": [
+        "د. توفيق أحمد"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. علياء أحمد",
+        "م. هبة عاشور",
+        "م.م هبة عاشور"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT264",
+      "title_ar": "هياكل البيانات والخوارزميات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT261"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "problem_solving": 0.98,
+        "backend": 0.88,
+        "mobile": 0.8,
+        "fullstack": 0.82,
+        "ai_ml": 0.7,
+        "data_engineering": 0.75
+      },
+      "doctors_observed_s2_2026": [
+        "د. حنين اليماني"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. علياء أحمد"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT265",
+      "title_ar": "تنظيم الحاسب",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "embedded_iot": 0.85,
+        "cybersecurity": 0.6,
+        "networking": 0.55
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "BT206",
+      "title_ar": "بيئة نباتية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "BT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "CH207",
+      "title_ar": "كيمياء العناصر الممثلة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "CH",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "CH413",
+      "title_ar": "كيمياء تحليلية وكروماتوجرافي",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "CH",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "CH204",
+      "title_ar": "أسس الكيمياء العضوية 1",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "CH",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "CH309",
+      "title_ar": "كيمياء البترول والبتروكيماويات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "CH",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "CH451",
+      "title_ar": "كيمياء تحليل بالأجهزة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "CH",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE209",
+      "title_ar": "مخاطر جيوبيئية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE302",
+      "title_ar": "الاستشعار من البعد ونظم المعلومات الجغرافية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE304",
+      "title_ar": "مصادر المياه وهيدروجيوكيمياء",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "GE321",
+      "title_ar": "جيولوجيا مصر",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "GE",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT313",
+      "title_ar": "التحليل العددي (1)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT210",
+        "MT104"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.7,
+        "ai_ml": 0.65,
+        "game_dev": 0.5
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Dual entry: Level 2 FACOP (no prereqs) and Level 3 COOP4 (prereqs: MT210, MT104)",
+        "L3 COOP4 variant requires MT210 + MT104"
+      ]
+    },
+    {
+      "course_code": "PH210",
+      "title_ar": "حيود الأشعة السينية وعلم البلورات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "PH",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "PH313",
+      "title_ar": "فيزياء حيوي",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "PH",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "ZL209",
+      "title_ar": "بيئة وفونا مصرية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "ZL",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT362",
+      "title_ar": "بناء الحاسب",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT265"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "embedded_iot": 0.9,
+        "cybersecurity": 0.65,
+        "cloud_devops": 0.45
+      },
+      "doctors_observed_s2_2026": [
+        "د. أحمد فتح الله"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT363",
+      "title_ar": "رسومات الحاسب",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT261"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "game_dev": 0.95,
+        "ui_ux": 0.65,
+        "frontend": 0.45
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT364",
+      "title_ar": "تحليل وتصميم الخوارزميات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT264"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "problem_solving": 0.98,
+        "backend": 0.85,
+        "ai_ml": 0.75,
+        "data_engineering": 0.7
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT365",
+      "title_ar": "نظم تشغيل الحاسب",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT364"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "cloud_devops": 0.85,
+        "backend": 0.8,
+        "cybersecurity": 0.8,
+        "networking": 0.85,
+        "embedded_iot": 0.7
+      },
+      "doctors_observed_s2_2026": [
+        "د. سميرة مرسال"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م دنيا حسين",
+        "م.م نجوى رضا"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT366",
+      "title_ar": "نظم قواعد البيانات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT264"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "backend": 0.95,
+        "fullstack": 0.9,
+        "data_engineering": 0.92,
+        "data_science": 0.8,
+        "mobile": 0.55
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT367",
+      "title_ar": "تصميم قواعد البيانات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT366"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "backend": 0.95,
+        "fullstack": 0.88,
+        "data_engineering": 0.95,
+        "data_science": 0.75
+      },
+      "doctors_observed_s2_2026": [
+        "د. ريهام محرم"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT368",
+      "title_ar": "تحليل وتصميم النظم",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "fullstack": 0.85,
+        "backend": 0.8,
+        "ui_ux": 0.6,
+        "qa_testing": 0.7
+      },
+      "doctors_observed_s2_2026": [
+        "د. ريهام محرم"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. دنيا حسين",
+        "م.م دنيا حسين"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Scheduled in Level 2 CS S2 timetable (p.23)"
+      ]
+    },
+    {
+      "course_code": "MT380",
+      "title_ar": "تطوير البرمجيات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT263"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "fullstack": 0.92,
+        "backend": 0.9,
+        "mobile": 0.85,
+        "qa_testing": 0.85,
+        "cloud_devops": 0.7
+      },
+      "doctors_observed_s2_2026": [
+        "د. نشوى ناجح"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م نجوى رضا"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT319",
+      "title_ar": "الطرق الرياضية 1",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT210",
+        "MT215"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT320",
+      "title_ar": "الطرق الرياضية 2",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT369",
+      "title_ar": "تنظيم ومعالجة الملفات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT264"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "backend": 0.75,
+        "data_engineering": 0.85
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT375",
+      "title_ar": "معالجة الصور",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT261"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.92,
+        "data_science": 0.65,
+        "game_dev": 0.5
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT379",
+      "title_ar": "نظرية الطوابير",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT231"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "cloud_devops": 0.75,
+        "backend": 0.7,
+        "networking": 0.75
+      },
+      "doctors_observed_s2_2026": [
+        "أ.د. انتصار أحمد"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م هبة عاشور"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT387",
+      "title_ar": "الشبكات العصبية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT364"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.98,
+        "data_science": 0.78
+      },
+      "doctors_observed_s2_2026": [
+        "د. حنين اليماني"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT388",
+      "title_ar": "بحوث عمليات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.8,
+        "ai_ml": 0.6,
+        "problem_solving": 0.6
+      },
+      "doctors_observed_s2_2026": [
+        "د. عبد الرحمن محمد"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م دنيا حسين"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT401",
+      "title_ar": "نظرية الأعداد",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "cybersecurity": 0.85,
+        "problem_solving": 0.7
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT461",
+      "title_ar": "شبكات الحاسب",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT365"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "networking": 0.98,
+        "cybersecurity": 0.92,
+        "cloud_devops": 0.88,
+        "backend": 0.75
+      },
+      "doctors_observed_s2_2026": [
+        "د. محمود العرباوي"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT464",
+      "title_ar": "الذكاء الاصطناعي",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT365"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.98,
+        "data_science": 0.8
+      },
+      "doctors_observed_s2_2026": [
+        "د. عبد الوهاب سعيد"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT478",
+      "title_ar": "نظرية التشفير",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT364",
+        "MT231"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "cybersecurity": 0.98,
+        "networking": 0.75,
+        "backend": 0.65
+      },
+      "doctors_observed_s2_2026": [
+        "د. سميرة مرسال"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م دنيا حسين"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT490",
+      "title_ar": "بحث ومقال",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. توفيق أحمد",
+        "د. ريهام محرم"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT420",
+      "title_ar": "نظرية التحكم الأمثل 1",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT215",
+        "MT210"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT462",
+      "title_ar": "الأوتوماتيكية واللغات الشكلية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT368"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "problem_solving": 0.75,
+        "backend": 0.6,
+        "cybersecurity": 0.5
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT463",
+      "title_ar": "تصميم لغات البرمجة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "backend": 0.7,
+        "problem_solving": 0.7
+      },
+      "doctors_observed_s2_2026": [
+        "د. عبد الوهاب سعيد"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م نجوى رضا"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT465",
+      "title_ar": "نظم المعلومات",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT366",
+        "MT368"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_engineering": 0.85,
+        "backend": 0.8,
+        "fullstack": 0.75
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT469",
+      "title_ar": "رسومات الحاسب المتقدمة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT363"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "game_dev": 0.95,
+        "ui_ux": 0.6
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT470",
+      "title_ar": "شبكات حاسب متقدمة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT461"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "networking": 0.96,
+        "cybersecurity": 0.9,
+        "cloud_devops": 0.88
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT471",
+      "title_ar": "نظم تشغيل متقدم",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT365"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "cloud_devops": 0.9,
+        "cybersecurity": 0.8,
+        "backend": 0.75,
+        "networking": 0.75
+      },
+      "doctors_observed_s2_2026": [
+        "د. توفيق أحمد"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م نجوى رضا"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT472",
+      "title_ar": "تطبيقات الذكاء الاصطناعي",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT464"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "ai_ml": 0.98,
+        "data_science": 0.82
+      },
+      "doctors_observed_s2_2026": [
+        "د. أحمد الشامي"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT473",
+      "title_ar": "النظم الموزعة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT365"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "cloud_devops": 0.95,
+        "backend": 0.92,
+        "data_engineering": 0.85
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT475",
+      "title_ar": "موضوعات مختارة لعلوم الحاسب (1)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT476",
+      "title_ar": "المحاكاة والنمذجة",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT364",
+        "MT231"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.8,
+        "ai_ml": 0.65,
+        "cloud_devops": 0.5
+      },
+      "doctors_observed_s2_2026": [
+        "د. محمد علي"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT477",
+      "title_ar": "تصميم صفحات ويب",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT362"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "frontend": 0.96,
+        "fullstack": 0.92,
+        "ui_ux": 0.8
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT480",
+      "title_ar": "الشبكات الذكية",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [
+        "MT461"
+      ],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "networking": 0.92,
+        "ai_ml": 0.65,
+        "cybersecurity": 0.8
+      },
+      "doctors_observed_s2_2026": [],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": []
+    },
+    {
+      "course_code": "MT485",
+      "title_ar": "موضوعات مختارة لعلوم الحاسب (2)",
+      "credit_hours": 3,
+      "credits_verified": true,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. أحمد فتح الله"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Timetable PDF p.25 titles MT485 as موضوعات مختارة 1"
+      ]
+    },
+    {
+      "course_code": "MT214",
+      "title_ar": "ديناميكا (2)",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. زكية إبراهيم"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م آية علي"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT232",
+      "title_ar": "الاستدلال الإحصائي (1)",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.92,
+        "ai_ml": 0.75
+      },
+      "doctors_observed_s2_2026": [
+        "أ.د. عزيز شفيق"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م أسماء عادل"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT309",
+      "title_ar": "تحليل حقيقي (2)",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "أ.د. تامر نبيل"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م أسماء عادل"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT310",
+      "title_ar": "تحليل دالي",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "أ.د. طه العدوي"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م أسماء عادل"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT322",
+      "title_ar": "نسبية (1)",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. فاطمة دسوقي"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT325",
+      "title_ar": "كهروستاتيكا",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. محمد عاطف"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT326",
+      "title_ar": "نظرية مرونة (1)",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. سوزان علي"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT336",
+      "title_ar": "تحليل الانحدار",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.95,
+        "ai_ml": 0.8
+      },
+      "doctors_observed_s2_2026": [
+        "د. دعاء عبد الشافي"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. جودة محمود"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT337",
+      "title_ar": "برمجيات إحصائية",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.95,
+        "data_engineering": 0.55,
+        "ai_ml": 0.65
+      },
+      "doctors_observed_s2_2026": [
+        "د. نشوى ناجح"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م هبة عاشور"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT338",
+      "title_ar": "نظرية الارتباط (1)",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.9,
+        "ai_ml": 0.7
+      },
+      "doctors_observed_s2_2026": [
+        "أ.د. عزيز شفيق"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م أسماء عادل"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT402",
+      "title_ar": "هندسة تفاضلية",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. فيفي العدوي"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT405",
+      "title_ar": "تحليل مركب (2)",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. أسماء عرابي"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT409",
+      "title_ar": "حلول عددية للمعادلات ت ج",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. مجدي أحمد"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT412",
+      "title_ar": "ميكانيكا الكم (2)",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. زكية إبراهيم"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT413",
+      "title_ar": "ديناميكا الموائع (1)",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {},
+      "doctors_observed_s2_2026": [
+        "د. هالة سعد"
+      ],
+      "assistants_observed_s2_2026": [],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT433",
+      "title_ar": "إحصاء متعدد المتغيرات",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.95,
+        "ai_ml": 0.82
+      },
+      "doctors_observed_s2_2026": [
+        "د. دعاء عبد الشافي"
+      ],
+      "assistants_observed_s2_2026": [
+        "م. جودة محمود"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT434",
+      "title_ar": "موضوعات مختارة في الإحصاء (2)",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.85,
+        "ai_ml": 0.65
+      },
+      "doctors_observed_s2_2026": [
+        "أ.د. انتصار أحمد"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م هبة عاشور"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    },
+    {
+      "course_code": "MT435",
+      "title_ar": "تصميم تجارب",
+      "credit_hours": null,
+      "credits_verified": false,
+      "department": "MT",
+      "default_prerequisites": [],
+      "brief_ar": null,
+      "brief_source": "pending_lectures",
+      "topics": [],
+      "track_weights": {
+        "data_science": 0.9,
+        "ai_ml": 0.6,
+        "qa_testing": 0.45
+      },
+      "doctors_observed_s2_2026": [
+        "د. دعاء عبد الشافي"
+      ],
+      "assistants_observed_s2_2026": [
+        "م.م أسماء عادل"
+      ],
+      "intelligence_stats": {
+        "approved_reviews_count": 0,
+        "difficulty_posterior": null,
+        "doctor_strictness_posterior": null,
+        "gpa_ease_posterior": null,
+        "instructor_ratings": {},
+        "approved_tips": []
+      },
+      "data_hygiene_notes": [
+        "Imported from S2 2025-2026 schedule PDF; credit hours and prerequisites pending full department bylaw export"
+      ]
+    }
+  ]
+}

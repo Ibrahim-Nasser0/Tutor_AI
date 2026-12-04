@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "source_pdf": "لمزيد من المعلومات عن البرنامج (1).pdf",
+  "program_name_ar": "برنامج دعم مشروعات التخرج الريادية - مشروعك... شركتك الناشئة",
+  "program_name_en": "Your Project, Your Startup - Senior Graduation Project Grant",
+  "provider_ar": "صندوق رعاية المبتكرين والنوابغ (وزارة التعليم العالي والبحث العلمي)",
+  "website": "https://www.isf.org.eg",
+  "email": "info@isf.org.eg",
+  "target_level": 4,
+  "eligible_audience_ar": "طلاب السنة النهائية في جميع الجامعات والمعاهد المصرية",
+  "max_funding_egp": 125000,
+  "per_member_cap_egp": 25000,
+  "team_rules": {
+    "min_members": 3,
+    "max_members": 5,
+    "all_must_be_final_year": true,
+    "requires_business_or_entrepreneurship_member": true,
+    "cross_faculty_allowed_same_university": true,
+    "max_teams_per_student": 1
+  },
+  "focus_domains": [
+    { "domain_ar": "الطاقة المستدامة", "matched_tracks": [] },
+    { "domain_ar": "تقنيات معالجة وتحلية المياه", "matched_tracks": [] },
+    { "domain_ar": "الزراعة الذكية والأمن الغذائي", "matched_tracks": ["ai_ml", "embedded_iot"] },
+    { "domain_ar": "إدارة المخلفات وإعادة التدوير", "matched_tracks": [] },
+    { "domain_ar": "وسائل النقل الذكية والصديقة للبيئة", "matched_tracks": ["embedded_iot", "ai_ml"] },
+    { "domain_ar": "الذكاء الاصطناعي والروبوتات", "examples_ar": "الأتمتة، تحليل البيانات، الحلول الصناعية الذكية", "matched_tracks": ["ai_ml", "data_science", "embedded_iot"] }
+  ],
+  "reference_cycle_dates": {
+    "applications_open": "2025-10-25",
+    "applications_close": "2025-11-25",
+    "winners_announcement": "2025-12-25"
+  }
+}

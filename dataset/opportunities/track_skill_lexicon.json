@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Bilingual (English + Arabic) skill, framework, and keyword lexicon mapping external courses/trainings/internships to StudySync's 15 canonical track slugs.",
+  "tracks": {
+    "mobile": {
+      "code_tag": "TRK-MOB",
+      "high_weight": ["flutter", "dart", "react native", "kotlin", "swiftui", "android studio", "ios development", "jetpack compose", "xamarin", "mobile app development", "تطوير تطبيقات الموبايل", "فلاتر", "أندرويد"],
+      "medium_weight": ["android", "ios", "mobile", "firebase", "bloc", "provider", "riverpod", "xcode", "apk", "play store"]
+    },
+    "frontend": {
+      "code_tag": "TRK-FE",
+      "high_weight": ["react", "next.js", "nextjs", "angular", "vue.js", "vuejs", "typescript", "tailwind css", "front-end", "frontend", "تطوير الواجهات", "فرونت اند"],
+      "medium_weight": ["html", "html5", "css", "css3", "javascript", "dom", "sass", "webpack", "vite", "responsive web design", "accessibility", "wcag"]
+    },
+    "backend": {
+      "code_tag": "TRK-BE",
+      "high_weight": ["node.js", "nodejs", "nestjs", "fastapi", "django", "flask", "spring boot", "asp.net", "express.js", "back-end", "backend", "restful api", "graphql", "باك اند"],
+      "medium_weight": ["postgresql", "mysql", "mongodb", "redis", "microservices", "authentication", "jwt", "sqlalchemy", "api design", "server-side"]
+    },
+    "fullstack": {
+      "code_tag": "TRK-FS",
+      "high_weight": ["full-stack", "full stack", "fullstack", "mern", "mean", "prisma", "تطوير الويب المتكامل", "فول ستاك"],
+      "medium_weight": ["web application development", "next.js", "node.js", "react", "mongodb", "sql"]
+    },
+    "game_dev": {
+      "code_tag": "TRK-GME",
+      "high_weight": ["unity", "unreal engine", "godot", "game development", "game design", "3d graphics", "shader", "opengl", "تطوير الألعاب"],
+      "medium_weight": ["c#", "blender", "physics engine", "pygame", "raytracing", "virtual reality", "augmented reality"]
+    },
+    "embedded_iot": {
+      "code_tag": "TRK-EMB",
+      "high_weight": ["embedded systems", "rtos", "freertos", "arduino", "esp32", "stm32", "arm cortex", "microcontroller", "firmware", "internet of things", "iot", "الأنظمة المدمجة", "إنترنت الأشياء"],
+      "medium_weight": ["vhdl", "verilog", "fpga", "embedded c", "c++", "can bus", "mqtt", "avr", "raspberry pi", "hardware"]
+    },
+    "ai_ml": {
+      "code_tag": "TRK-AI",
+      "high_weight": ["machine learning", "deep learning", "pytorch", "tensorflow", "keras", "scikit-learn", "neural networks", "llm", "generative ai", "nlp", "natural language processing", "computer vision", "transformers", "mlops", "الذكاء الاصطناعي", "تعلم الآلة", "التعلم العميق"],
+      "medium_weight": ["artificial intelligence", "reinforcement learning", "rag", "langchain", "hugging face", "opencv", "ai", "predictive modeling"]
+    },
+    "data_science": {
+      "code_tag": "TRK-DS",
+      "high_weight": ["data science", "data analysis", "data analytics", "pandas", "numpy", "power bi", "tableau", "exploratory data analysis", "predictive analytics", "تحليل البيانات", "علم البيانات"],
+      "medium_weight": ["statistics", "regression", "hypothesis testing", "matplotlib", "seaborn", "r programming", "excel", "business intelligence", "a/b testing", "data visualization"]
+    },
+    "data_engineering": {
+      "code_tag": "TRK-DE",
+      "high_weight": ["data engineering", "apache spark", "pyspark", "airflow", "kafka", "snowflake", "databricks", "etl", "elt", "data warehouse", "lakehouse", "bigquery", "هندسة البيانات"],
+      "medium_weight": ["sql", "data pipeline", "hadoop", "hive", "dbt", "data modeling", "postgresql", "nosql"]
+    },
+    "cybersecurity": {
+      "code_tag": "TRK-SEC",
+      "high_weight": ["cybersecurity", "cyber security", "penetration testing", "pentesting", "ethical hacking", "soc analyst", "owasp", "cryptography", "siem", "malware analysis", "blue team", "red team", "ctf", "الأمن السيبراني", "أمن المعلومات"],
+      "medium_weight": ["vulnerability", "incident response", "firewall", "network security", "kali linux", "threat intelligence", "appsec", "wireshark", "information security"]
+    },
+    "cloud_devops": {
+      "code_tag": "TRK-OPS",
+      "high_weight": ["devops", "kubernetes", "k8s", "docker", "terraform", "ansible", "ci/cd", "github actions", "jenkins", "aws", "amazon web services", "microsoft azure", "google cloud", "gcp", "الحوسبة السحابية", "ديف أوبس"],
+      "medium_weight": ["cloud computing", "serverless", "microservices", "helm", "prometheus", "grafana", "cloud architect", "iaas", "paas"]
+    },
+    "networking": {
+      "code_tag": "TRK-NET",
+      "high_weight": ["ccna", "ccnp", "computer networks", "network engineering", "routing and switching", "tcp/ip", "cisco", "dns", "vpn", "system administration", "linux administration", "الشبكات", "إدارة الشبكات"],
+      "medium_weight": ["linux", "ubuntu", "bash", "networking", "active directory", "dhcp", "osi model", "sysadmin", "it support"]
+    },
+    "ui_ux": {
+      "code_tag": "TRK-UX",
+      "high_weight": ["ui/ux", "ui ux", "user experience", "user interface", "figma", "wireframing", "prototyping", "ux research", "design system", "usability testing", "تصميم واجهات المستخدم", "تجربة المستخدم"],
+      "medium_weight": ["adobe xd", "sketch", "interaction design", "product design", "design thinking", "human-computer interaction", "information architecture"]
+    },
+    "qa_testing": {
+      "code_tag": "TRK-QA",
+      "high_weight": ["software testing", "qa automation", "quality assurance", "selenium", "playwright", "cypress", "appium", "istqb", "test automation", "اختبار البرمجيات", "ضمان الجودة"],
+      "medium_weight": ["unit testing", "pytest", "postman", "api testing", "performance testing", "jmeter", "regression testing", "manual testing", "jira"]
+    },
+    "problem_solving": {
+      "code_tag": "TRK-PS",
+      "high_weight": ["competitive programming", "icpc", "ecpc", "leetcode", "data structures and algorithms", "dynamic programming", "graph algorithms", "البرمجة التنافسية", "هياكل البيانات والخوارزميات"],
+      "medium_weight": ["algorithms", "data structures", "complexity analysis", "big-o", "recursion", "c++", "problem solving", "coding interview"]
+    }
+  }
+}

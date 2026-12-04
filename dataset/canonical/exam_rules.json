@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "source_pdf": "الضوابط الخاصة بالطلاب.pdf",
+  "authority_ar": "جامعة قناة السويس - قطاع شئون التعليم والطلاب",
+  "section_title_ar": "سابعاً: الضوابط والإجراءات الخاصة بالطلاب",
+  "rules": [
+    {
+      "rule_number": 1,
+      "category": "devices",
+      "severity": "critical",
+      "short_title_ar": "منع دخول الموبايلات نهائياً",
+      "text_ar": "يحظر دخول الطلاب لجنة الامتحان بالهواتف المحمولة حتى ولو كان مغلقاً نظراً لكونه أداة للغش.",
+      "applies_to": ["quiz", "practical", "oral", "midterm", "finalExam"]
+    },
+    {
+      "rule_number": 2,
+      "category": "materials",
+      "severity": "critical",
+      "short_title_ar": "منع المذكرات والأوراق",
+      "text_ar": "يحظر دخول الطلاب لجنة الامتحان بأية مذكرات أو مراجع أو أوراق تخص مادة الامتحان أو لا تخصها.",
+      "applies_to": ["quiz", "midterm", "finalExam"]
+    },
+    {
+      "rule_number": 3,
+      "category": "seating",
+      "severity": "warning",
+      "short_title_ar": "الالتزام برقم الجلوس والمقعد",
+      "text_ar": "التزام الطلاب بمقاعدهم المثبت عليها أرقام جلوسهم وغير مسموح بتبديلها إلا بموافقة رئيس اللجنة.",
+      "applies_to": ["midterm", "finalExam"]
+    },
+    {
+      "rule_number": 4,
+      "category": "identity",
+      "severity": "critical",
+      "short_title_ar": "إحضار الكارنيه أو البطاقة",
+      "text_ar": "إظهار الطلاب تحقيق الشخصية (بطاقة التعريف الجامعية أو بطاقة الرقم القومي) عند دخولهم لجنة الامتحان، ويُحرم الطالب من دخول اللجنة في حالة عدم التأكد من شخصيته.",
+      "applies_to": ["practical", "oral", "midterm", "finalExam"]
+    },
+    {
+      "rule_number": 5,
+      "category": "attendance_signing",
+      "severity": "critical",
+      "short_title_ar": "التوقيع في كشف الحضور",
+      "text_ar": "توقيع الطلاب في كشوف الحضور لكل امتحان - في حالة عدم التوقيع يُعتبر الطالب غائباً في الامتحان.",
+      "applies_to": ["quiz", "practical", "oral", "midterm", "finalExam"]
+    },
+    {
+      "rule_number": 6,
+      "category": "attendance_timing",
+      "severity": "warning",
+      "short_title_ar": "الحضور المبكر (60 / 30 دقيقة)",
+      "text_ar": "تواجد الطلاب قبيل بدء الامتحان بساعة كاملة في اليوم الأول للامتحانات وبنصف ساعة في باقي الأيام.",
+      "applies_to": ["midterm", "finalExam"]
+    },
+    {
+      "rule_number": 7,
+      "category": "attendance_timing",
+      "severity": "info",
+      "short_title_ar": "عدم دخول اللجنة بدون مراقب",
+      "text_ar": "يحظر دخول لجنة الامتحان قبل بدء الامتحان بنصف ساعة في حالة عدم وجود أحد المراقبين.",
+      "applies_to": ["midterm", "finalExam"]
+    },
+    {
+      "rule_number": 8,
+      "category": "behavior",
+      "severity": "info",
+      "short_title_ar": "اتباع تعليمات المراقبين",
+      "text_ar": "إتباع تعليمات رئيس اللجنة والقواعد العامة لضوابط حسن سير الامتحانات.",
+      "applies_to": ["quiz", "practical", "oral", "midterm", "finalExam"]
+    },
+    {
+      "rule_number": 9,
+      "category": "materials",
+      "severity": "warning",
+      "short_title_ar": "منع استعارة الأدوات",
+      "text_ar": "تمنع الاستعارات بكافة أنواعها (إلا بعد إذن أحد المراقبين) الممحاة، المسطرة، القلم، الآلة الحاسبة .... إلخ.",
+      "applies_to": ["quiz", "practical", "midterm", "finalExam"]
+    },
+    {
+      "rule_number": 10,
+      "category": "behavior",
+      "severity": "warning",
+      "short_title_ar": "منع الكتابة أو الملصقات على الديسك",
+      "text_ar": "يحظر على الطلاب الكتابة على طاولة الامتحان كما يحظر وضع أي ملصقات عليها.",
+      "applies_to": ["midterm", "finalExam"]
+    },
+    {
+      "rule_number": 11,
+      "category": "behavior",
+      "severity": "warning",
+      "short_title_ar": "الهدوء ومنع الشغب",
+      "text_ar": "يحظر على الطلاب إثارة الشغب أو التحدث بصوت عال أو الإخلال بنظام الامتحانات داخل اللجنة.",
+      "applies_to": ["quiz", "practical", "oral", "midterm", "finalExam"]
+    },
+    {
+      "rule_number": 12,
+      "category": "behavior",
+      "severity": "warning",
+      "short_title_ar": "منع الكلام بعد توزيع الأسئلة",
+      "text_ar": "يحظر على الطلاب التحدث مع زملائهم بمجرد توزيع أوراق الأسئلة وحتى نهاية الامتحان.",
+      "applies_to": ["quiz", "midterm", "finalExam"]
+    },
+    {
+      "rule_number": 13,
+      "category": "behavior",
+      "severity": "warning",
+      "short_title_ar": "احترام المراقبين والآداب العامة",
+      "text_ar": "يحظر الخروج عن التقاليد أو الآداب العامة أو عدم احترام المراقبين ولجان الإشراف على الامتحانات.",
+      "applies_to": ["quiz", "practical", "oral", "midterm", "finalExam"]
+    },
+    {
+      "rule_number": 14,
+      "category": "penalties",
+      "severity": "critical",
+      "short_title_ar": "انتحال الشخصية يحال للنيابة",
+      "text_ar": "تطبق أشد العقوبات التي ينص عليها القانون إذا ثبت انتحال شخص آخر ليحل محل الطالب بقصد أداء الامتحان عنه، ويحال كل منهما إلى النيابة.",
+      "applies_to": ["practical", "oral", "midterm", "finalExam"]
+    },
+    {
+      "rule_number": 15,
+      "category": "penalties",
+      "severity": "critical",
+      "short_title_ar": "عقوبات الغش القانونية (مادة 125)",
+      "text_ar": "يحظر ارتكاب أي محاولة للغش أو الشروع في الغش أو الغش ومن يضبط في حالة غش يطبق عليه نص المادة (125) من اللائحة التنفيذية لقانون تنظيم الجامعات: يُخرج من اللجنة ويُحرم من دخول باقي المواد ويعتبر راسباً في جميع مواد هذا الامتحان ويحال إلى مجلس التأديب، مع تطبيق قرار رئيس الجمهورية رقم (73) لسنة 2017 وقانون (205) لسنة 2020 في شأن مكافحة أعمال الإخلال بالامتحانات.",
+      "legal_references": ["المادة 125 - اللائحة التنفيذية لقانون تنظيم الجامعات", "قرار رئيس الجمهورية 73 لسنة 2017", "قانون 205 لسنة 2020"],
+      "applies_to": ["quiz", "practical", "oral", "midterm", "finalExam"]
+    }
+  ]
+}

@@ -1,0 +1,1248 @@
+{
+  "schema_version": "1.0.0",
+  "bylaw_id": "scu_science_credit_hours",
+  "total_graduation_credits": 146,
+  "programs": [
+    {
+      "program_id": "cs",
+      "name_ar": "علوم الحاسب",
+      "name_en": "Computer Science",
+      "coverage_status": "full_4_level_curriculum_plus_s2_schedule",
+      "group_quotas": {
+        "FACOP": {
+          "required_courses": 4,
+          "credits_per_course": 3
+        },
+        "UNOP": {
+          "required_courses": 1,
+          "credits_per_course": 2,
+          "note": "UN05 marks 2 in raw export while UN04/UN06/UN07 mark 1"
+        },
+        "COOP4": {
+          "note": "Major elective group across Levels 3 & 4"
+        }
+      },
+      "entries": [
+        {
+          "course_code": "500",
+          "recommended_level": 1,
+          "requirement_type": "mandatory",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "CH101",
+          "recommended_level": 1,
+          "requirement_type": "mandatory",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "CH102",
+          "recommended_level": 1,
+          "requirement_type": "mandatory",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "GE101",
+          "recommended_level": 1,
+          "requirement_type": "mandatory",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "GE104",
+          "recommended_level": 1,
+          "requirement_type": "elective",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT103",
+          "recommended_level": 1,
+          "requirement_type": "mandatory",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT104",
+          "recommended_level": 1,
+          "requirement_type": "mandatory",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT211",
+          "recommended_level": 1,
+          "requirement_type": "elective",
+          "elective_group": null,
+          "group_required_courses": null,
+          "data_note": "Appears in raw Level 1 export despite 200-level code"
+        },
+        {
+          "course_code": "MT305",
+          "recommended_level": 1,
+          "requirement_type": "mandatory",
+          "elective_group": null,
+          "group_required_courses": null,
+          "data_note": "Raw Level 1 export lists MT305 (300-level code) as mandatory; verify canonical level"
+        },
+        {
+          "course_code": "MT424",
+          "recommended_level": 1,
+          "requirement_type": "mandatory",
+          "elective_group": null,
+          "group_required_courses": null,
+          "data_note": "Raw Level 1 export lists MT424 (400-level code) as mandatory; verify canonical level"
+        },
+        {
+          "course_code": "PH101",
+          "recommended_level": 1,
+          "requirement_type": "mandatory",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "PH102",
+          "recommended_level": 1,
+          "requirement_type": "mandatory",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "UN01",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_university",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "UN02",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_university",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "UN03",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_university",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "UN08",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_university",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "BT101",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4,
+          "raw_code_in_export": "BT101-",
+          "data_note": "Normalized from BT101-"
+        },
+        {
+          "course_code": "BT102",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "BT109",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GE102",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GE103",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GE105",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GE106",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GE107",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GE108",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GP101",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GP102",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MR101",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MR102",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MR103",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MR104",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MT101",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MT105",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MT131",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MT162",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MT207",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MT311",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "PH201",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "ZL101",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "ZL103",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "ZL104",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "ZL108",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "UN04",
+          "recommended_level": 1,
+          "requirement_type": "elective_university",
+          "elective_group": "UNOP",
+          "group_required_courses": 1
+        },
+        {
+          "course_code": "UN05",
+          "recommended_level": 1,
+          "requirement_type": "elective_university",
+          "elective_group": "UNOP",
+          "group_required_courses": 2,
+          "data_note": "Raw export marks required count 2 while sibling UNOP courses mark 1; confirm UNOP quota"
+        },
+        {
+          "course_code": "UN06",
+          "recommended_level": 1,
+          "requirement_type": "elective_university",
+          "elective_group": "UNOP",
+          "group_required_courses": 1
+        },
+        {
+          "course_code": "UN07",
+          "recommended_level": 1,
+          "requirement_type": "elective_university",
+          "elective_group": "UNOP",
+          "group_required_courses": 1
+        },
+        {
+          "course_code": "MT201",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null,
+          "raw_code_in_export": "MT 201"
+        },
+        {
+          "course_code": "MT202",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null,
+          "raw_code_in_export": "MT 202"
+        },
+        {
+          "course_code": "MT203",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT206",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT210",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT212",
+          "recommended_level": 2,
+          "requirement_type": "elective",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT215",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT231",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT261",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT263",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT264",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT265",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "BT206",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4,
+          "raw_code_in_export": "BT 206"
+        },
+        {
+          "course_code": "CH207",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4,
+          "raw_code_in_export": "CH 207"
+        },
+        {
+          "course_code": "CH413",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4,
+          "raw_code_in_export": "CH 413"
+        },
+        {
+          "course_code": "CH204",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "CH309",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "CH451",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GE209",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GE302",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GE304",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "GE321",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MT313",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4,
+          "prerequisites_override": [],
+          "data_note": "Dual entry: Level 2 FACOP (no prereqs) and Level 3 COOP4 (prereqs: MT210, MT104)"
+        },
+        {
+          "course_code": "PH210",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "PH313",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "ZL209",
+          "recommended_level": 2,
+          "requirement_type": "elective_faculty",
+          "elective_group": "FACOP",
+          "group_required_courses": 4
+        },
+        {
+          "course_code": "MT362",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT363",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT364",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT365",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT366",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT367",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT368",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null,
+          "data_note": "Scheduled in Level 2 CS S2 timetable (p.23)"
+        },
+        {
+          "course_code": "MT380",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT313",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null,
+          "prerequisites_override": [
+            "MT210",
+            "MT104"
+          ],
+          "data_note": "L3 COOP4 variant requires MT210 + MT104"
+        },
+        {
+          "course_code": "MT319",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT320",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT369",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT375",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT379",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT387",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT388",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT401",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT461",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT464",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT478",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT490",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT420",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT462",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT463",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT465",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT469",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT470",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT471",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT472",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT473",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT475",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT476",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT477",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT480",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null
+        },
+        {
+          "course_code": "MT485",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": "COOP4",
+          "group_required_courses": null,
+          "data_note": "Timetable PDF p.25 titles MT485 as موضوعات مختارة 1"
+        }
+      ]
+    },
+    {
+      "program_id": "stat_cs",
+      "name_ar": "الإحصاء وعلوم الحاسب",
+      "name_en": "Statistics & Computer Science",
+      "coverage_status": "s2_2026_schedule_derived_pending_full_bylaw_table",
+      "entries": [
+        {
+          "course_code": "CH102",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "CH101",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT162",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "PH102",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "PH101",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "UN05",
+          "recommended_level": 1,
+          "requirement_type": "elective_university",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "UN07",
+          "recommended_level": 1,
+          "requirement_type": "elective_university",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT104",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT103",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "UN02",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_university",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT101",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT264",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT207",
+          "recommended_level": 2,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT263",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT232",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT203",
+          "recommended_level": 2,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT362",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT387",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT338",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT336",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT368",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT380",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT337",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT365",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT478",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT464",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT435",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT434",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT433",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT472",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT471",
+          "recommended_level": 4,
+          "requirement_type": "unspecified",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT476",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT461",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT490",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        }
+      ]
+    },
+    {
+      "program_id": "math",
+      "name_ar": "الرياضيات",
+      "name_en": "Mathematics",
+      "coverage_status": "s2_2026_schedule_derived_pending_full_bylaw_table",
+      "entries": [
+        {
+          "course_code": "CH102",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "CH101",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT105",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "PH102",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "PH101",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "UN05",
+          "recommended_level": 1,
+          "requirement_type": "elective_university",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "UN07",
+          "recommended_level": 1,
+          "requirement_type": "elective_university",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT104",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT103",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "UN02",
+          "recommended_level": 1,
+          "requirement_type": "mandatory_university",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT101",
+          "recommended_level": 1,
+          "requirement_type": "elective_faculty",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT214",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT207",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT263",
+          "recommended_level": 2,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT215",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT203",
+          "recommended_level": 2,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT202",
+          "recommended_level": 2,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT325",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT310",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT309",
+          "recommended_level": 3,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT326",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT322",
+          "recommended_level": 3,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT424",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT412",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT405",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT402",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT413",
+          "recommended_level": 4,
+          "requirement_type": "mandatory_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        },
+        {
+          "course_code": "MT409",
+          "recommended_level": 4,
+          "requirement_type": "elective_major",
+          "elective_group": null,
+          "source": "schedule_s2_2025_2026_only"
+        }
+      ]
+    }
+  ]
+}

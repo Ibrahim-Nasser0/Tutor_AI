@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "institution": {
+    "university_ar": "جامعة قناة السويس",
+    "university_en": "Suez Canal University",
+    "faculty_ar": "كلية العلوم",
+    "faculty_en": "Faculty of Science",
+    "office_ar": "مكتب وكيل الكلية لشئون التعليم والطلاب",
+    "system_name_ar": "برنامج ابن الهيثم",
+    "bylaw_id": "scu_science_credit_hours"
+  },
+  "graduation": {
+    "total_required_credits": 146,
+    "attendance_policy_ar": "الدراسة حضورية لجميع مقررات برامج الكلية."
+  },
+  "credit_load_rules": [
+    {
+      "id": "rule_grad_term_24cr",
+      "name_ar": "العبء الدراسي لفصل التخرج",
+      "min_completed_credits": 122,
+      "max_completed_credits": 145,
+      "max_term_credits": 24,
+      "allows_corequisite_for_single_prereq": true,
+      "requires_schedule_elective_compliance": true,
+      "description_ar": "يتم تسجيل المقررات بحد أقصى 24 ساعة للطلاب الحاصلين على 122 ساعة فأكثر لاستيفاء متطلبات التخرج (146 ساعة معتمدة)، مع الالتزام بتسجيل المقررات الاختيارية المطروحة في الجدول إلا في حالات الضرورة، والسماح بدراسة المقرر ومتطلبه معاً في فصل التخرج فقط."
+    },
+    {
+      "id": "rule_pre_grad_21cr",
+      "name_ar": "العبء الدراسي لفصل ما قبل التخرج",
+      "min_completed_credits": 101,
+      "max_completed_credits": 103,
+      "max_term_credits": 21,
+      "allows_corequisite_for_single_prereq": false,
+      "description_ar": "يُسمح للطلاب الحاصلين على (101-102-103) ساعة معتمدة بتسجيل 21 ساعة فقط في فصل ما قبل التخرج."
+    }
+  ],
+  "prerequisite_rules": {
+    "single_prerequisite": {
+      "must_pass": true,
+      "graduation_corequisite_exception": true,
+      "description_ar": "إذا كان للمقرر متطلب سابق واحد فقط فلا يُسمح بالتسجيل إلا بعد النجاح فيه (باستثناء السماح بدراسة المقرر ومتطلبه معاً في فصل التخرج فقط عند 122 ساعة فأكثر)."
+    },
+    "multiple_prerequisites": {
+      "max_allowed_failed_prerequisites": 1,
+      "requires_other_prerequisites_passed": true,
+      "requires_advisor_and_it_unit": true,
+      "description_ar": "في حالة المقررات ذات المتطلبات السابقة المتعددة، يُسمح للطالب بالتسجيل إذا كان راسباً في أحد المتطلبات بشرط أن يكون قد اجتاز باقي المتطلبات، وذلك عبر المرشد الأكاديمي بالتنسيق مع وحدة IT."
+    },
+    "higher_level_registration": {
+      "allowed_to_fulfill_load": true,
+      "must_pass_prerequisite": true,
+      "source_footnote": "**",
+      "description_ar": "يتم التسجيل من المستوى الأعلى طبقاً للخطة الدراسية لاستيفاء العبء الدراسي بشرط اجتياز الطالب للمتطلب السابق."
+    },
+    "elective_quota_compliance": {
+      "source_footnote": "*",
+      "description_ar": "يُراعى عند التسجيل الالتزام بعدد وساعات المقررات الاختيارية طبقاً للائحة والخطة الدراسية."
+    },
+    "graduating_open_courses": {
+      "open_to_all_if_prereq_passed": true,
+      "no_schedule_clashes_required": true,
+      "requires_department_open_approval": true,
+      "description_ar": "المقررات المفتوحة للخريجين يمكن لجميع الطلاب دراستها بشرط اجتياز المتطلب السابق، واستيفاء المقررات المتاحة أولاً، وألا تتعارض مع مواعيد المقررات المسجلة، وبعد موافقة القسم على فتحها."
+    }
+  },
+  "academic_procedures": {
+    "registration_verification": {
+      "advisor_must_save_on_system": true,
+      "student_must_sign_final_form": true,
+      "unconfirmed_status_ar": "يجب على المرشد اعتماد (حفظ) التسجيل على برنامج ابن الهيثم، وفي حالة عدم الاعتماد يُعد الطالب غير مسجل لهذا الفصل الدراسي. كما يجب استيفاء توقيع الطالب على الاستمارة الإلكترونية النهائية وتسليمه صورة منها، ولا يُعتد بأي استمارة أخرى غير المعتمدة إلكترونياً."
+    },
+    "drop_and_add": {
+      "term_week": 3,
+      "advisor_only_on_system": true,
+      "description_ar": "يتم إجراء الحذف والإضافة إلكترونياً بواسطة المرشد الأكاديمي فقط من خلال برنامج ابن الهيثم خلال الأسبوع الثالث من الدراسة."
+    },
+    "withdrawal_stop_enrollment": {
+      "deadline_term_week": 6,
+      "description_ar": "يُسمح بالتقدم بطلب إيقاف القيد حتى نهاية الأسبوع السادس من الفصل الدراسي."
+    }
+  },
+  "term_schedules_metadata": [
+    {
+      "term_id": "2026_2027_s1",
+      "title_ar": "ضوابط تسجيل المقررات - الفصل الدراسي الأول 2026-2027م",
+      "source_pdf": "معدل- ضوابط تسجيل المقررات للفصل الاول 2027-2026م.pdf",
+      "continuing_students_window": { "start": "2026-09-12", "end": "2026-09-26" },
+      "continuing_student_coordination_deadline": "2026-09-22",
+      "advisor_final_approval_deadline": "2026-09-26",
+      "new_students_window": { "start": "2026-09-19", "end": "2026-09-26", "channel_ar": "إدارة شؤون الطلاب بالكلية" },
+      "drop_add_window": { "start": "2026-10-03", "end": "2026-10-10", "week": 3 }
+    },
+    {
+      "term_id": "2024_2025_s2",
+      "title_ar": "ضوابط تسجيل المقررات - الفصل الدراسي الثاني 2024-2025م (مرجع)",
+      "source_pdf": "ضوابط تسجيل المقررات للفصل الثاني 2024-2025م.pdf",
+      "registration_window": { "start": "2025-02-08", "end": "2025-02-15" },
+      "student_coordination_deadline": "2025-02-11",
+      "drop_add_window": { "start": "2025-02-22", "end": "2025-03-01", "week": 3 }
+    }
+  ],
+  "summer_semester_rules": {
+    "term_id": "2025_2026_summer",
+    "source_pdf": "ضوابط فتح الفصل الصيفي للعام الدراسي2025-2026م.pdf",
+    "classes_start_date": "2026-07-12",
+    "tracks": [
+      {
+        "category": "failed_course_retake",
+        "max_credits": 9,
+        "requires_prior_failure": true,
+        "description_ar": "أن يكون الطالب قد درس المقرر ورسب فيه وبحد أقصى 9 ساعات معتمدة."
+      },
+      {
+        "category": "at_risk_of_dismissal",
+        "max_credits": 9,
+        "requires_prior_failure": false,
+        "description_ar": "يتم فتح الفصل الصيفي للطلاب المعرضين للفصل بحد أقصى 9 ساعات معتمدة ولا يشترط الرسوب في المقرر."
+      },
+      {
+        "category": "graduating_students",
+        "max_credits": 9,
+        "requires_prior_failure": false,
+        "forbids_prior_new_summer_enrollment": true,
+        "description_ar": "يتم فتح الفصل الصيفي للطلاب المقبلين على التخرج (فصل التخرج) وبحد أقصى 9 ساعات معتمدة، ولا يشترط الرسوب في المقرر وبشرط ألا يكون الطالب قد درس في الفصول الصيفية السابقة كمستجد في أي مقرر."
+      },
+      {
+        "category": "first_time_new_courses",
+        "lifetime_max_credits": 9,
+        "allowed_scope_ar": "مقررات الكلية الإجبارية فقط (إلى جانب مقررات التخصص إذا تمت الموافقة على طرحها من الأقسام المتخصصة)",
+        "description_ar": "يُسمح للطلاب المستجدين بالمقررات بالتسجيل في الفصل الصيفي في مقررات الكلية الإجبارية فقط (إلى جانب مقررات التخصص إذا تمت الموافقة على طرحها من الأقسام المتخصصة) وذلك بحد أقصى 9 ساعات معتمدة خلال سنوات دراستهم بالكلية."
+      }
+    ],
+    "department_submission_dates": [
+      { "departments": ["الكيمياء"], "dates": ["2026-06-30", "2026-07-04", "2026-07-07"] },
+      { "departments": ["الرياضيات", "الفيزياء"], "dates": ["2026-07-01", "2026-07-08"] },
+      { "departments": ["الجيولوجيا", "علوم البحار", "علم الحيوان"], "dates": ["2026-07-05", "2026-07-06"] },
+      { "departments": ["النبات والميكروبيولوجي"], "dates": ["2026-07-04", "2026-07-09"] },
+      { "departments": ["الحالات الخاصة"], "dates": ["2026-07-11"] }
+    ]
+  }
+}

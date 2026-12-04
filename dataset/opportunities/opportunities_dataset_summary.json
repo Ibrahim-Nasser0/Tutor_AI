@@ -1,0 +1,33 @@
+{
+  "total_silver_rows": 1364,
+  "by_source": {
+    "NxtGenIntern/job_titles_and_descriptions": 131,
+    "azrai99/coursera-course-dataset": 1226,
+    "drelhaj/ArabJobs": 7
+  },
+  "by_kind": {
+    "training": 138,
+    "course": 1226
+  },
+  "by_language": {
+    "en": 1357,
+    "mixed": 7
+  },
+  "track_coverage": {
+    "ai_ml": 205,
+    "backend": 66,
+    "cloud_devops": 234,
+    "cybersecurity": 177,
+    "data_engineering": 125,
+    "data_science": 216,
+    "embedded_iot": 102,
+    "frontend": 111,
+    "fullstack": 32,
+    "game_dev": 37,
+    "mobile": 35,
+    "networking": 85,
+    "problem_solving": 40,
+    "qa_testing": 33,
+    "ui_ux": 99
+  }
+}

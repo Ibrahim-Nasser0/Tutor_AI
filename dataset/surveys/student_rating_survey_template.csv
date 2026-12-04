@@ -1,0 +1,2 @@
+﻿timestamp,student_id_hash,student_level,program_id,course_code,course_title_ar,doctor_name,course_difficulty_1_to_5,doctor_strictness_1_to_5,gpa_friendliness_1_to_5,exam_style,workload_type,recommended_track_slug,notes,moderation_status
+2026-12-04T12:00:00Z,SAMPLE_IGNORE,3,cs,MT387,الشبكات العصبية,د. حنين اليماني,3,3,4,mcq_and_problems,coding_projects,ai_ml,نموذج مثال فقط - يُحذف عند استلام ردود الطلاب,sample_ignore
