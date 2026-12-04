@@ -37,7 +37,7 @@ pip install fastapi uvicorn pydantic scikit-learn pandas numpy joblib pymupdf py
 Follow [docs/AI_MODEL_IMPLEMENTATION_GUIDE.md](docs/AI_MODEL_IMPLEMENTATION_GUIDE.md) to implement modules in this exact structure:
 
 ```text
-Tutor/
+Tutor_AI/
 ├── README.md
 ├── docs/
 │   └── AI_MODEL_IMPLEMENTATION_GUIDE.md   # Full implementation blueprint, ML math & REST API contract
