@@ -1,0 +1,298 @@
+"""Admin moderation, CSV import, lecture ingestion, ML retrain, and opportunity ingest routes."""
+
+from __future__ import annotations
+
+import shutil
+import tempfile
+import uuid
+from pathlib import Path
+from typing import Any
+
+from fastapi import APIRouter, Depends, File, Query, UploadFile
+
+from api.dependencies import (
+    ApiDomainError,
+    AppContainer,
+    get_container,
+    verify_admin_access,
+)
+from api.dto import (
+    AdminFeedbackDecisionRequest,
+    AdminOpportunityIngestRequest,
+    AdminRetrainRequest,
+)
+from engine.schemas import normalize_course_code
+from feedback.csv_importer import CsvFeedbackImporter
+from ml.lecture_extractor import extract_course_lecture_profile
+from ml.trainer import train_ranker
+from opportunities.matcher import ClassifiedOpportunity
+from opportunities.trainer import train_opportunity_classifier
+
+router = APIRouter(
+    tags=["Admin & ML Operations"],
+    dependencies=[Depends(verify_admin_access)],
+)
+
+
+@router.get("/api/v1/admin/feedback")
+def list_admin_feedback(
+    status: str | None = Query(default="pending_review"),
+    course_code: str | None = Query(default=None),
+    limit: int = Query(default=200, ge=1, le=1000),
+    container: AppContainer = Depends(get_container),
+) -> dict[str, Any]:
+    allowed = {"pending_review", "approved", "rejected", "all"}
+    if status is not None and status not in allowed:
+        raise ApiDomainError(
+            422,
+            "VALIDATION_ERROR",
+            f"Invalid status '{status}'. Allowed: {', '.join(sorted(allowed))}.",
+        )
+    filter_status = None if status in (None, "all") else status
+    records = container.store.list_feedback(
+        status=filter_status,  # type: ignore[arg-type]
+        course_code=course_code,
+        limit=limit,
+    )
+    return {
+        "success": True,
+        "data": [r.model_dump() for r in records],
+    }
+
+
+@router.patch("/api/v1/admin/feedback/{feedback_id}")
+def moderate_feedback(
+    feedback_id: str,
+    payload: AdminFeedbackDecisionRequest,
+    container: AppContainer = Depends(get_container),
+) -> dict[str, Any]:
+    if payload.decision == "approved":
+        updated = container.store.approve(
+            feedback_id, moderated_advice=payload.moderated_advice
+        )
+    else:
+        updated = container.store.reject(
+            feedback_id, reason=payload.rejection_reason or ""
+        )
+    stats = container.store.get_course_stats(updated.course_code)
+    return {
+        "success": True,
+        "data": {
+            "feedback": updated.model_dump(),
+            "course_intelligence_stats": stats.model_dump(),
+        },
+    }
+
+
+@router.post("/api/v1/admin/feedback/import-csv")
+def import_feedback_csv(
+    file: UploadFile = File(...),
+    term_id: str = Query(default="google_form_seed"),
+    checkpoint_phase: str = Query(default="finalExam"),
+    container: AppContainer = Depends(get_container),
+) -> dict[str, Any]:
+    raw_bytes = file.file.read()
+    try:
+        csv_text = raw_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ApiDomainError(
+            400, "BAD_REQUEST", "Uploaded CSV must be UTF-8 encoded."
+        ) from exc
+
+    importer = CsvFeedbackImporter(
+        store=container.store,
+        repo=container.repo,
+        default_term_id=term_id,
+        default_checkpoint_phase=checkpoint_phase,
+    )
+    report = importer.import_csv_text(csv_text)
+    return {"success": True, "data": report.model_dump()}
+
+
+@router.post("/api/v1/admin/courses/{course_code}/lectures-ingest")
+def ingest_course_lectures(
+    course_code: str,
+    files: list[UploadFile] = File(...),
+    container: AppContainer = Depends(get_container),
+) -> dict[str, Any]:
+    norm_code = normalize_course_code(course_code)
+    course = container.repo.get_course(norm_code)
+    if course is None:
+        raise ApiDomainError(
+            404,
+            "COURSE_NOT_FOUND",
+            f"Course '{course_code}' not found in courses_master.json.",
+        )
+    if not files:
+        raise ApiDomainError(
+            400, "BAD_REQUEST", "At least one .pdf or .pptx file is required."
+        )
+
+    saved_paths: list[Path] = []
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        for upload in files:
+            orig_name = Path(upload.filename or "lecture.pdf").name
+            suffix = Path(orig_name).suffix.lower()
+            if suffix not in {".pdf", ".pptx", ".txt"}:
+                raise ApiDomainError(
+                    422,
+                    "VALIDATION_ERROR",
+                    f"Unsupported lecture file type '{suffix}'. Allowed: .pdf, .pptx.",
+                )
+            dest = Path(tmp_dir) / orig_name
+            with dest.open("wb") as out:
+                shutil.copyfileobj(upload.file, out)
+            saved_paths.append(dest)
+
+        profile = extract_course_lecture_profile(saved_paths)
+
+    clf_input = f"{course.title_ar} {profile.extracted_text}"
+    predicted_tracks = container.track_classifier.predict_tracks(clf_input)
+
+    container.store.save_course_prior(
+        norm_code,
+        prior_difficulty=profile.prior_difficulty,
+        prior_gpa_ease=profile.prior_gpa_ease,
+    )
+    container.store.save_lecture_profile(
+        norm_code,
+        math_density=profile.math_density,
+        code_density=profile.code_density,
+        memorization_density=profile.memorization_density,
+        topics=profile.topics,
+        brief_ar=profile.brief_ar,
+        predicted_tracks=predicted_tracks,
+    )
+
+    return {
+        "success": True,
+        "data": {
+            "course_code": norm_code,
+            "files_processed": profile.files_processed,
+            "total_pages_or_slides": profile.total_pages_or_slides,
+            "code_density": profile.code_density,
+            "math_density": profile.math_density,
+            "memorization_density": profile.memorization_density,
+            "prior_difficulty": profile.prior_difficulty,
+            "prior_gpa_ease": profile.prior_gpa_ease,
+            "topics": profile.topics,
+            "brief_ar": profile.brief_ar,
+            "predicted_tracks": predicted_tracks,
+        },
+    }
+
+
+@router.post("/api/v1/admin/ml/retrain")
+def retrain_academic_ranker(
+    payload: AdminRetrainRequest | None = None,
+    container: AppContainer = Depends(get_container),
+) -> dict[str, Any]:
+    req = payload or AdminRetrainRequest()
+    report = train_ranker(
+        store=container.store,
+        repo=container.repo,
+        output_path=container.ranker_path,
+        min_approved_rows=req.min_approved_rows,
+        model_type=req.model_type,
+    )
+    if report.promoted:
+        container.recommender.reload_ranker()
+    return {"success": True, "data": report.model_dump()}
+
+
+@router.post("/api/v1/admin/opportunities/ingest")
+def ingest_opportunity(
+    payload: AdminOpportunityIngestRequest,
+    container: AppContainer = Depends(get_container),
+) -> dict[str, Any]:
+    if not payload.raw_text and not payload.html and not payload.source_url:
+        raise ApiDomainError(
+            422,
+            "VALIDATION_ERROR",
+            "Provide at least one of source_url, html, or raw_text.",
+        )
+
+    if payload.html:
+        extracted = container.opp_extractor.extract_from_html(
+            payload.html, source_url=payload.source_url, overrides=payload.overrides
+        )
+    elif payload.raw_text:
+        extracted = container.opp_extractor.extract_from_text(
+            payload.raw_text, source_url=payload.source_url, overrides=payload.overrides
+        )
+    else:
+        assert payload.source_url is not None
+        try:
+            extracted = container.opp_extractor.extract_from_url(
+                payload.source_url, overrides=payload.overrides
+            )
+        except Exception as exc:
+            raise ApiDomainError(
+                400,
+                "OPPORTUNITY_FETCH_FAILED",
+                f"Failed to fetch source_url: {exc}",
+            ) from exc
+
+    existing = container.list_opportunity_records_for_dedup()
+    dup = container.opp_deduplicator.find_duplicate(extracted, existing)
+    if dup is not None:
+        raise ApiDomainError(
+            409,
+            "DUPLICATE_OPPORTUNITY",
+            f"Opportunity duplicates existing record '{dup.matched_id}' ({dup.reason}, sim={dup.similarity}).",
+        )
+
+    clf_text = f"{extracted.title} {extracted.provider} {extracted.raw_text}".strip()
+    matched_tracks, confidence, track_scores = container.opp_classifier.predict(clf_text)
+
+    if not matched_tracks or confidence < 0.60:
+        return {
+            "success": True,
+            "data": {
+                "stored": False,
+                "reason": "confidence_below_threshold",
+                "confidence": confidence,
+                "matched_tracks": [],
+            },
+        }
+
+    opp = ClassifiedOpportunity(
+        id=f"opp-{uuid.uuid4().hex[:8]}",
+        title=extracted.title,
+        provider=extracted.provider,
+        duration=extracted.duration,
+        kind=extracted.kind,
+        level=extracted.level,
+        source_url=extracted.source_url,
+        deadline=extracted.deadline,
+        is_free=extracted.is_free,
+        matched_tracks=matched_tracks,
+        track_scores=track_scores,
+        confidence=confidence,
+    )
+    container.save_opportunity(opp, raw_text=extracted.raw_text)
+
+    all_prefs = container.list_all_student_preferences()
+    targets = container.opp_matcher.find_students_to_notify(opp, all_prefs)
+
+    return {
+        "success": True,
+        "data": {
+            "stored": True,
+            "opportunity": opp.model_dump(),
+            "matched_students_count": len(targets),
+            "fcm_target_student_ids": [t.student_id for t in targets],
+        },
+    }
+
+
+@router.post("/api/v1/admin/opportunities/retrain")
+def retrain_opportunities_model(
+    container: AppContainer = Depends(get_container),
+) -> dict[str, Any]:
+    report = train_opportunity_classifier(
+        opp_dir=container.opportunities_dir,
+        output_path=container.opp_clf_path,
+    )
+    container.reload_opportunity_classifier()
+    return {"success": True, "data": report.model_dump()}
