@@ -94,8 +94,8 @@ class OpportunityTrackClassifier:
                 for pat, weight in self._compiled_lexicon.get(slug, []):
                     if pat.search(text):
                         score += weight
-                # Softly cap lexicon signal in [0, 1]
-                mat[r_idx, c_idx] = min(1.0, score / 6.0)
+                # Scale lexicon hits cleanly so bilingual/Arabic cues carry strong weight
+                mat[r_idx, c_idx] = min(1.0, score / 4.5) * 2.5
         return csr_matrix(mat)
 
     def _transform_texts(self, texts: Sequence[str]) -> csr_matrix:

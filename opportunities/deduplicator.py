@@ -4,46 +4,13 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import BaseModel
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from ml.text_utils import normalize_bilingual_text
-from opportunities.extractor import ExtractedOpportunity
-
-TRACKING_QUERY_PARAMS: frozenset[str] = frozenset(
-    {
-        "fbclid",
-        "gclid",
-        "mc_cid",
-        "mc_eid",
-        "ref",
-        "ref_src",
-        "si",
-        "feature",
-        "igshid",
-    }
-)
-
-
-def canonicalize_url(url: str | None) -> str:
-    """Normalize URLs by stripping UTM/tracking params, fragments, and trailing slashes."""
-    if not url or not url.strip():
-        return ""
-    parsed = urlsplit(url.strip())
-    scheme = parsed.scheme.lower() or "https"
-    netloc = parsed.netloc.lower().removeprefix("www.")
-    path = parsed.path.rstrip("/") or ""
-    kept_params = [
-        (k, v)
-        for k, v in parse_qsl(parsed.query, keep_blank_values=False)
-        if not k.lower().startswith("utm_") and k.lower() not in TRACKING_QUERY_PARAMS
-    ]
-    kept_params.sort()
-    query = urlencode(kept_params)
-    return urlunsplit((scheme, netloc, path, query, ""))
+from opportunities.extractor import ExtractedOpportunity, canonicalize_url
 
 
 class DuplicateMatch(BaseModel):

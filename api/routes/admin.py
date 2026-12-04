@@ -200,31 +200,53 @@ def retrain_academic_ranker(
     return {"success": True, "data": report.model_dump()}
 
 
+def _clean_optional_field(val: str | None) -> str | None:
+    if val is None:
+        return None
+    stripped = val.strip()
+    if not stripped or stripped.lower() == "string":
+        return None
+    return stripped
+
+
 @router.post("/api/v1/admin/opportunities/ingest")
 def ingest_opportunity(
     payload: AdminOpportunityIngestRequest,
     container: AppContainer = Depends(get_container),
 ) -> dict[str, Any]:
-    if not payload.raw_text and not payload.html and not payload.source_url:
+    source_url = _clean_optional_field(payload.source_url)
+    raw_text = _clean_optional_field(payload.raw_text)
+    html = _clean_optional_field(payload.html)
+    overrides = (
+        {
+            k: v
+            for k, v in payload.overrides.items()
+            if k != "additionalProp1"
+        }
+        if payload.overrides
+        else None
+    ) or None
+
+    if not raw_text and not html and not source_url:
         raise ApiDomainError(
             422,
             "VALIDATION_ERROR",
             "Provide at least one of source_url, html, or raw_text.",
         )
 
-    if payload.html:
+    if html:
         extracted = container.opp_extractor.extract_from_html(
-            payload.html, source_url=payload.source_url, overrides=payload.overrides
+            html, source_url=source_url, overrides=overrides
         )
-    elif payload.raw_text:
+    elif raw_text:
         extracted = container.opp_extractor.extract_from_text(
-            payload.raw_text, source_url=payload.source_url, overrides=payload.overrides
+            raw_text, source_url=source_url, overrides=overrides
         )
     else:
-        assert payload.source_url is not None
+        assert source_url is not None
         try:
             extracted = container.opp_extractor.extract_from_url(
-                payload.source_url, overrides=payload.overrides
+                source_url, overrides=overrides
             )
         except Exception as exc:
             raise ApiDomainError(

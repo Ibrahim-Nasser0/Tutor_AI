@@ -324,3 +324,25 @@ def test_opportunities_preferences_ingest_dedup_and_matcher_flow(
     assert non_tech.status_code == 200
     assert non_tech.json()["data"]["stored"] is False
     assert non_tech.json()["data"]["matched_tracks"] == []
+
+    # Swagger placeholder strings around a real Arabic raw_text must not block extraction
+    swagger_style = client.post(
+        "/api/v1/admin/opportunities/ingest",
+        headers=admin_headers,
+        json={
+            "source_url": "string",
+            "html": "string",
+            "overrides": {"additionalProp1": {}},
+            "raw_text": (
+                "ازاى تتعلم برمجة الموبايل وتحولها لفرص شغل حقيقية\n"
+                "على مدار 5 أيام هتتعلم تجهيز التطبيقات ونشرها على المتاجر\n"
+                "https://forms.gle/8fEbYYKGEw6cr5fu9\n"
+                "#CreativaHubSohag"
+            ),
+        },
+    )
+    assert swagger_style.status_code == 200
+    sw_data = swagger_style.json()["data"]
+    assert sw_data["stored"] is True
+    assert sw_data["opportunity"]["matched_tracks"] == ["mobile"]
+    assert sw_data["opportunity"]["provider"] == "Creativa Hub Sohag"

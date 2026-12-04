@@ -215,3 +215,61 @@ def test_matcher_respects_alerts_enabled_tracks_and_scope() -> None:
     )
     res_all = matcher.filter_for_student(opps, prefs_all)
     assert [o.id for o in res_all] == ["opp-course", "opp-training", "opp-intern"]
+
+
+def test_real_egyptian_facebook_mobile_post_extraction_and_classification(
+    tmp_path: Path,
+) -> None:
+    fb_post = (
+        "ازاى تتعلم برمجة الموبايل وتحولها لفرص شغل حقيقية\n"
+        "على مدار 5 أيام هتتعلم:\n"
+        "- كتابة Clean Code واستخدام Git & GitHub.\n"
+        "- تجهيز التطبيقات ونشرها على المتاجر.\n"
+        "- بناء CV وPortfolio احترافي.\n"
+        "من 6 إلى 10 ديسمبر\n"
+        "سجل دلوقتي خلال الفورم\n"
+        "[https://forms.gle/8fEbYYKGEw6cr5fu9](https://forms.gle/8fEbYYKGEw6cr5fu9?fbclid=IwZXh0bg123)\n"
+        "[#شهر_الإبداع](https://www.facebook.com/watch/hashtag/%D8%B4%D9%87%D8%B1/?__cft__[0]=AZh)\n"
+        "[#CreativaHubSohag](https://www.facebook.com/watch/hashtag/creativahubsohag/?__tn__=*NK-R) عرض أقل"
+    )
+    extractor = OpportunityExtractor()
+    ext = extractor.extract_from_text(fb_post)
+    assert ext.title == "ازاى تتعلم برمجة الموبايل وتحولها لفرص شغل حقيقية"
+    assert ext.provider == "Creativa Hub Sohag"
+    assert ext.duration == "5d"
+    assert ext.kind == "training"
+    assert ext.level == "beginner"
+    assert ext.deadline is not None and ext.deadline.endswith("-12-10")
+    assert ext.source_url == "https://forms.gle/8fEbYYKGEw6cr5fu9"
+    assert "عرض أقل" not in ext.raw_text
+
+    artifact_path = tmp_path / "opp_clf.joblib"
+    train_opportunity_classifier(output_path=artifact_path, threshold=0.60)
+    clf = OpportunityTrackClassifier.load(artifact_path)
+
+    tracks, conf, _ = clf.predict(f"{ext.title} {ext.provider} {ext.raw_text}")
+    assert tracks == ["mobile"]
+    assert conf >= 0.60
+
+    # Bilingual Creativa AI incubator post with EGP funding & Arabic deadline
+    creativa_ai = (
+        "الذكاء الاصطناعي مش بس بيغيّر المستقبل… ده فرصتك إنك تشارك في صناعته!\n"
+        "حاضنة أعمال كريتيفا – Cohort 5 مجال Artificial Intelligence (AI) | الذكاء الاصطناعي\n"
+        "الذكاء الاصطناعي التوليدي، تعلم الآلة، تحليل البيانات، الرؤية الحاسوبية.\n"
+        "بدعم مالي وعيني يصل إلى 360,000 EGP!\n"
+        "ينتهي التسجيل يوم 30 نوفمبر 2026.\n"
+        "[https://forms.gle/CSDMestfAgm89Rmd6](https://forms.gle/CSDMestfAgm89Rmd6?fbclid=xyz) عرض أقل"
+    )
+    ext_ai = extractor.extract_from_text(creativa_ai)
+    assert ext_ai.provider == "Creativa Hub"
+    assert ext_ai.kind == "training"
+    assert ext_ai.is_free is True
+    assert ext_ai.deadline == "2026-11-30"
+    assert ext_ai.source_url == "https://forms.gle/CSDMestfAgm89Rmd6"
+
+    ai_tracks, ai_conf, _ = clf.predict(
+        f"{ext_ai.title} {ext_ai.provider} {ext_ai.raw_text}"
+    )
+    assert "ai_ml" in ai_tracks
+    assert "data_science" in ai_tracks
+    assert ai_conf >= 0.60

@@ -66,7 +66,10 @@ class RecommendationsDataDTO(BaseModel):
 class ChatRequest(BaseModel):
     """Request body for POST /api/v1/advisor/chat."""
 
-    model_config = ConfigDict(populate_by_name=True)
+    model_config = ConfigDict(
+        populate_by_name=True,
+        json_schema_extra={"example": {"query": "ميعاد محاضرة MT387 إمتى؟"}},
+    )
 
     query: str = Field(
         ...,
@@ -78,6 +81,24 @@ class ChatRequest(BaseModel):
 
 class CourseFeedbackSubmitRequest(BaseModel):
     """Request body for POST /api/v1/feedback/courses."""
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "course_code": "MT387",
+                "doctor_name": "د. حنين اليماني",
+                "term_id": "2025_2026_s2",
+                "checkpoint_phase": "midterm",
+                "course_difficulty": 3,
+                "doctor_strictness": 2,
+                "gpa_friendliness": 4,
+                "workload_type": "coding_projects",
+                "exam_style": "mcq_and_problems",
+                "recommended_track_slug": "ai_ml",
+                "one_line_advice": "مهم تطبق أمثلة المعمل بإيدك قبل الميد.",
+            }
+        }
+    )
 
     course_code: str = Field(..., min_length=1)
     doctor_name: str = Field(..., min_length=1)
@@ -113,6 +134,17 @@ class AdminRetrainRequest(BaseModel):
 class TrackPreferencesUpdateRequest(BaseModel):
     """Request body for PATCH /api/v1/me/track-preferences."""
 
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "selected_tracks": ["mobile", "ai_ml"],
+                "primary_track": "mobile",
+                "alerts_enabled": True,
+                "alert_scope": "all",
+            }
+        }
+    )
+
     selected_tracks: list[str] = Field(default_factory=list)
     primary_track: str | None = None
     alerts_enabled: bool = True
@@ -121,6 +153,22 @@ class TrackPreferencesUpdateRequest(BaseModel):
 
 class AdminOpportunityIngestRequest(BaseModel):
     """Request body for POST /api/v1/admin/opportunities/ingest."""
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "raw_text": (
+                    "ازاى تتعلم برمجة الموبايل وتحولها لفرص شغل حقيقية\n"
+                    "على مدار 5 أيام هتتعلم:\n"
+                    "- كتابة Clean Code واستخدام Git & GitHub.\n"
+                    "- تجهيز التطبيقات ونشرها على المتاجر.\n"
+                    "من 6 إلى 10 ديسمبر\n"
+                    "https://forms.gle/8fEbYYKGEw6cr5fu9\n"
+                    "#CreativaHubSohag"
+                )
+            }
+        }
+    )
 
     source_url: str | None = None
     raw_text: str | None = None
