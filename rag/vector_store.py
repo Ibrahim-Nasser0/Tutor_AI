@@ -52,6 +52,14 @@ class RagNotFoundError(RagStoreError):
     """Raised when a requested document ID does not exist."""
 
 
+class RagPayloadTooLargeError(RagStoreError):
+    """Raised when an uploaded or Drive-fetched lecture exceeds maximum byte size."""
+
+
+class RagExternalFetchError(RagStoreError):
+    """Raised when an external Drive HTTP request fails due to network or upstream 5xx."""
+
+
 class RagIngestResult(BaseModel):
     """Outcome of ingesting a lecture file into the hybrid RAG store."""
 

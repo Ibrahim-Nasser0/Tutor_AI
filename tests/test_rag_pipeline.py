@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from pathlib import Path
 
+import httpx
 import pymupdf
 import pytest
 from pptx import Presentation
@@ -12,6 +13,12 @@ from pptx.util import Inches
 from pydantic import BaseModel
 
 from rag.chunker import chunk_lecture_file
+from rag.drive_loader import (
+    download_google_drive_file,
+    ingest_drive_url_into_store,
+    normalize_drive_file_name,
+    parse_google_drive_url,
+)
 from rag.llm_client import (
     AllLLMProvidersUnavailableError,
     LLMGateway,
@@ -23,6 +30,7 @@ from rag.vector_store import (
     HybridLectureStore,
     LocalHashEmbeddingBackend,
     RagNotFoundError,
+    RagPayloadTooLargeError,
     RagPermissionError,
     RagQuotaExceededError,
     RagValidationError,
@@ -859,3 +867,263 @@ def test_study_pack_generator_extractive_offline_fallback(tmp_path: Path) -> Non
             language="ar",
         )
         assert pack_again.cache_hit is False
+
+
+def test_parse_google_drive_url_variants_and_security() -> None:
+    f1 = parse_google_drive_url("https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQr/view?usp=sharing")
+    assert f1.resource_kind == "file"
+    assert f1.file_id == "1AbCdEfGhIjKlMnOpQr"
+    assert f1.download_url == "https://drive.google.com/uc?export=download&id=1AbCdEfGhIjKlMnOpQr"
+
+    f2 = parse_google_drive_url("https://drive.google.com/open?id=1AbCdEfGhIjKlMnOpQr")
+    assert f2.file_id == "1AbCdEfGhIjKlMnOpQr"
+
+    slides = parse_google_drive_url("https://docs.google.com/presentation/d/1SlidesDeckId98765/edit#slide=id.p")
+    assert slides.resource_kind == "slides"
+    assert slides.default_extension == ".pptx"
+    assert slides.download_url == "https://docs.google.com/presentation/d/1SlidesDeckId98765/export/pptx"
+
+    gdoc = parse_google_drive_url("https://docs.google.com/document/d/1DocFileId1234567/edit")
+    assert gdoc.resource_kind == "docs"
+    assert gdoc.default_extension == ".pdf"
+    assert gdoc.download_url == "https://docs.google.com/document/d/1DocFileId1234567/export?format=pdf"
+
+    folder = parse_google_drive_url("https://drive.google.com/drive/folders/1FCCqU3eWYd9dPOgWEx_HYKNGGvyFV4Fx?usp=drive_link")
+    assert folder.resource_kind == "folder"
+    assert folder.file_id == "1FCCqU3eWYd9dPOgWEx_HYKNGGvyFV4Fx"
+    assert folder.download_url == "https://drive.google.com/embeddedfolderview?id=1FCCqU3eWYd9dPOgWEx_HYKNGGvyFV4Fx"
+
+    assert normalize_drive_file_name("string") is None
+    assert normalize_drive_file_name("file:///C:/Users/IBRAHIM/Downloads/Lecture%206.pdf") == "Lecture 6.pdf"
+
+    # Reject malformed folder links, spreadsheets, and non-Google SSRF targets.
+    for bad_url in (
+        "",
+        "https://drive.google.com/drive/folders/bad",
+        "https://docs.google.com/spreadsheets/d/1SheetId123456789/edit",
+        "http://127.0.0.1:8000/secret.pdf",
+        "https://evil.example.com/file/d/1AbCdEfGhIjKlMnOpQr/view",
+    ):
+        with pytest.raises(RagValidationError):
+            parse_google_drive_url(bad_url)
+
+
+def test_download_and_ingest_google_drive_virus_confirm_slides_and_errors(tmp_path: Path) -> None:
+    pdf_bytes = _create_cs_pdf(tmp_path / "src_cs402.pdf").read_bytes()
+    pptx_bytes = _create_bilingual_pptx(tmp_path / "src_cs301.pptx").read_bytes()
+
+    http_calls: list[str] = []
+
+    def _handler(request: httpx.Request) -> httpx.Response:
+        url_str = str(request.url)
+        http_calls.append(url_str)
+        if "1VirusScanPdfId999" in url_str and request.url.host == "drive.google.com":
+            html = (
+                '<html><body><form id="download-form" action="https://drive.usercontent.google.com/download" method="get">'
+                '<input type="hidden" name="id" value="1VirusScanPdfId999" />'
+                '<input type="hidden" name="export" value="download" />'
+                '<input type="hidden" name="confirm" value="t" />'
+                '<input type="hidden" name="uuid" value="abc-123" />'
+                "</form></body></html>"
+            )
+            return httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"}, text=html)
+        if request.url.host == "drive.usercontent.google.com" and "1VirusScanPdfId999" in url_str:
+            # Omit filename in headers to verify %PDF- magic-byte inference.
+            return httpx.Response(200, headers={"content-type": "application/octet-stream"}, content=pdf_bytes)
+        if "/presentation/d/1SlidesDeckId98765/export/pptx" in url_str:
+            return httpx.Response(
+                200,
+                headers={
+                    "content-type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                    "content-disposition": 'attachment; filename="algorithms_week2.pptx"',
+                },
+                content=pptx_bytes,
+            )
+        if "1PrivateLoginId888" in url_str:
+            return httpx.Response(
+                302,
+                headers={"location": "https://accounts.google.com/ServiceLogin?continue=https://drive.google.com"},
+            )
+        if "accounts.google.com" in url_str:
+            return httpx.Response(200, headers={"content-type": "text/html"}, text="<html>Sign in</html>")
+        if "1ForbiddenId777" in url_str:
+            return httpx.Response(403, text="Forbidden")
+        if "1HugeBinaryId666" in url_str:
+            return httpx.Response(200, headers={"content-type": "application/pdf"}, content=b"%PDF-1.4\n" + b"X" * 1000)
+        return httpx.Response(404, text="Not Found")
+
+    mock_client = httpx.Client(transport=httpx.MockTransport(_handler), follow_redirects=True)
+    try:
+        # Private & 403 & oversize error cases.
+        with pytest.raises(RagValidationError):
+            download_google_drive_file(
+                "https://drive.google.com/file/d/1PrivateLoginId888/view",
+                tmp_path / "err1",
+                http_client=mock_client,
+            )
+        with pytest.raises(RagValidationError):
+            download_google_drive_file(
+                "https://drive.google.com/file/d/1ForbiddenId777/view",
+                tmp_path / "err2",
+                http_client=mock_client,
+            )
+        with pytest.raises(RagPayloadTooLargeError):
+            download_google_drive_file(
+                "https://drive.google.com/file/d/1HugeBinaryId666/view",
+                tmp_path / "err3",
+                max_bytes=200,
+                http_client=mock_client,
+            )
+
+        with HybridLectureStore(
+            store_dir=tmp_path / "rag_store",
+            embedder=LocalHashEmbeddingBackend(dim=256),
+        ) as store:
+            # 1. Virus-scan HTML confirmation -> magic-byte PDF ingest.
+            pdf_res = ingest_drive_url_into_store(
+                store=store,
+                drive_url="https://drive.google.com/file/d/1VirusScanPdfId999/view?usp=sharing",
+                scope="personal",
+                owner_id="student-a",
+                course_code="CS402",
+                http_client=mock_client,
+            )
+            assert pdf_res.deduplicated is False
+            assert pdf_res.document.file_name.endswith(".pdf")
+            assert pdf_res.document.total_pages_or_slides == 3
+
+            # 2. Google Slides export ingest + cached URL lookup on repeated call (0 HTTP calls).
+            calls_before = len(http_calls)
+            slides_url = "https://docs.google.com/presentation/d/1SlidesDeckId98765/edit?usp=sharing"
+            s1 = ingest_drive_url_into_store(
+                store=store,
+                drive_url=slides_url,
+                scope="personal",
+                owner_id="student-a",
+                course_code="CS301",
+                http_client=mock_client,
+            )
+            assert s1.deduplicated is False
+            assert s1.document.file_name == "algorithms_week2.pptx"
+            assert len(http_calls) == calls_before + 1
+
+            s2 = ingest_drive_url_into_store(
+                store=store,
+                drive_url=slides_url,
+                scope="personal",
+                owner_id="student-a",
+                course_code="CS301",
+                http_client=mock_client,
+            )
+            assert s2.deduplicated is True
+            assert s2.document.document_id == s1.document.document_id
+            assert len(http_calls) == calls_before + 1
+
+            # Deleting doc invalidates stale cache cleanly so re-ingest downloads again.
+            store.delete_document(s1.document.document_id, requester_id="student-a")
+            s3 = ingest_drive_url_into_store(
+                store=store,
+                drive_url=slides_url,
+                scope="personal",
+                owner_id="student-a",
+                course_code="CS301",
+                http_client=mock_client,
+            )
+            assert s3.deduplicated is False
+            assert len(http_calls) == calls_before + 2
+    finally:
+        mock_client.close()
+
+
+def test_google_drive_folder_listing_skip_and_filename_filter(tmp_path: Path) -> None:
+    pdf_bytes = _create_cs_pdf(tmp_path / "lec6.pdf").read_bytes()
+    txt_bytes = "Database normalization: 1NF, 2NF, 3NF and BCNF rules.".encode("utf-8")
+
+    folder_html = """<!DOCTYPE html><html><head><title>Database Systems 2026</title></head><body>
+    <div class="flip-entries">
+      <div class="flip-entry"><div class="flip-entry-info">
+        <a href="https://drive.google.com/file/d/1BookRefTxtId111/view?usp=drive_web">
+          <div class="flip-entry-title">Book reference.txt</div>
+        </a>
+      </div></div>
+      <div class="flip-entry"><div class="flip-entry-info">
+        <a href="https://drive.google.com/file/d/1ScoresXlsxId222/view?usp=drive_web">
+          <div class="flip-entry-title">DataBase - Mid Exam Scores.xlsx</div>
+        </a>
+      </div></div>
+      <div class="flip-entry"><div class="flip-entry-info">
+        <a href="https://drive.google.com/drive/folders/1SubFolderId333">
+          <div class="flip-entry-title">Old Exams Subfolder</div>
+        </a>
+      </div></div>
+      <div class="flip-entry"><div class="flip-entry-info">
+        <a href="https://drive.google.com/file/d/1Lecture6PdfId444/view?usp=drive_web">
+          <div class="flip-entry-title">Lecture 6.pdf</div>
+        </a>
+      </div></div>
+    </div></body></html>"""
+
+    def _folder_handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "/embeddedfolderview?id=1FCCqU3eWYd9dPOgWEx_HYKNGGvyFV4Fx" in url:
+            return httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"}, text=folder_html)
+        if "1BookRefTxtId111" in url:
+            return httpx.Response(200, headers={"content-type": "text/plain; charset=utf-8"}, content=txt_bytes)
+        if "1Lecture6PdfId444" in url:
+            return httpx.Response(200, headers={"content-type": "application/pdf"}, content=pdf_bytes)
+        return httpx.Response(404, text="Not found")
+
+    client = httpx.Client(transport=httpx.MockTransport(_folder_handler), follow_redirects=True)
+    folder_url = "https://drive.google.com/drive/folders/1FCCqU3eWYd9dPOgWEx_HYKNGGvyFV4Fx?usp=drive_link"
+    try:
+        with HybridLectureStore(
+            store_dir=tmp_path / "folder_rag",
+            embedder=LocalHashEmbeddingBackend(dim=256),
+        ) as store:
+            # 1. Explicit file_name (even as Chrome Downloads file:/// URL) picks only Lecture 6.pdf.
+            single = ingest_drive_url_into_store(
+                store=store,
+                drive_url=folder_url,
+                scope="personal",
+                owner_id="student-a",
+                course_code="MT366",
+                override_file_name="file:///C:/Users/IBRAHIM/Downloads/Lecture%206.pdf",
+                http_client=client,
+            )
+            assert single.source_kind == "folder"
+            assert single.folder_title == "Database Systems 2026"
+            assert len(single.documents) == 1
+            assert single.documents[0].file_name == "Lecture 6.pdf"
+            assert single.documents[0].course_code == "MT366"
+            assert single.ingested_count == 1
+
+            # 2. Missing filename -> ingests remaining supported file (Book reference.txt) & dedups Lecture 6.pdf.
+            whole = ingest_drive_url_into_store(
+                store=store,
+                drive_url=folder_url,
+                scope="personal",
+                owner_id="student-a",
+                course_code="MT366",
+                override_file_name="string",
+                http_client=client,
+            )
+            assert {d.file_name for d in whole.documents} == {"Book reference.txt", "Lecture 6.pdf"}
+            assert whole.ingested_count == 1
+            assert whole.deduplicated_count == 1
+            skipped_names = {s["file_name"] for s in whole.skipped_files}
+            assert "DataBase - Mid Exam Scores.xlsx" in skipped_names
+            assert "Old Exams Subfolder" in skipped_names
+
+            # 3. Unknown target filename in folder gives clear error listing available files.
+            with pytest.raises(RagValidationError) as exc_info:
+                ingest_drive_url_into_store(
+                    store=store,
+                    drive_url=folder_url,
+                    scope="personal",
+                    owner_id="student-a",
+                    override_file_name="Lecture 99.pdf",
+                    http_client=client,
+                )
+            assert "Lecture 6.pdf" in str(exc_info.value)
+    finally:
+        client.close()

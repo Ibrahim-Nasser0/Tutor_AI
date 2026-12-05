@@ -54,7 +54,7 @@ flowchart LR
    - Empty string `""` stored for `course_code=None` metadata (Chroma forbids `None` metadata values).
 
 ### Embedding Backends (`EmbeddingBackend`)
-- `FastEmbedBackend`: Lazy-loaded CPU ONNX `intfloat/multilingual-e5-small` calling `passage_embed` and `query_embed` (~180 MB RAM).
+- `FastEmbedBackend`: Lazy-loaded CPU ONNX `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (`0.22 GB`, 384 dims) calling `passage_embed` and `query_embed`.
 - `LocalHashEmbeddingBackend`: Zero-network deterministic L2-normalized word + `char_wb` `HashingVectorizer` for fast offline unit tests.
 
 ### Hybrid Retrieval (`search`) + Reciprocal Rank Fusion
@@ -98,3 +98,20 @@ flowchart LR
 
 - `generate_study_pack(document_id, requester_id, num_questions=5, num_flashcards=6, difficulty="medium", language="ar") -> StudyPack`
 - Samples representative chunks across long decks (`_select_representative_chunks`), enforces semantic Pydantic validation on `_RawStudyPackPayload` (4 unique options per MCQ, non-blank explanations & cards), clamps out-of-range `source_page` numbers to real document pages, caches LLM packs in `rag_cache`, and provides a complete deterministic `_extractive_study_pack_fallback` offline.
+
+---
+
+## 7. Google Drive / Docs / Slides Loader (`rag/drive_loader.py`)
+
+`parse_google_drive_url(raw_url)` and `ingest_drive_url_into_store(...)`:
+
+- **Supported Links**:
+  - Share / download links: `drive.google.com/file/d/<ID>/...`, `drive.google.com/open?id=<ID>`, `drive.google.com/uc?id=<ID>`, `drive.usercontent.google.com/download?id=<ID>`
+  - Public Folders: `drive.google.com/drive/folders/<ID>` -> expands supported lecture files (`.pdf`, `.pptx`, `.txt`, `.md`, Google Slides/Docs), skips unsupported extensions (e.g. `.xlsx`) and subfolders, and filters to a single matching filename when `file_name` is provided (`normalize_drive_file_name` cleanly unwraps `file:///.../%20...` paths and ignores Swagger `"string"` placeholders).
+  - Google Slides: `docs.google.com/presentation/d/<ID>/...` -> exported cleanly via `/export/pptx`
+  - Google Docs: `docs.google.com/document/d/<ID>/...` -> exported cleanly via `/export?format=pdf`
+- **Large-File Virus-Scan Confirmation**: Automatically parses Drive HTML virus-scan confirmation forms (`<form id="download-form">`) before streaming file bytes.
+- **Security & Size Caps**:
+  - Allowlists only `drive.google.com`, `docs.google.com`, and `drive.usercontent.google.com` entry hosts (plus `*.google.com` / `*.googleusercontent.com` redirects) to prevent SSRF.
+  - Rejects Google Sheets links, private files/folders redirecting to `accounts.google.com`, `401`/`403` errors, and streams > `15 MB` (`413 RagPayloadTooLargeError`).
+- **Format Inference & Caching**: Infers format from `Content-Disposition`, export route, or magic-byte / OOXML Zip inspection (`%PDF-`, `ppt/presentation.xml`, UTF-8 text), and caches `canonical_key` -> `document_id` in `rag_cache` (auto-re-downloading if the cached document is later deleted).

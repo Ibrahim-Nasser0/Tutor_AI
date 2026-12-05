@@ -19,7 +19,7 @@
 | `artifacts_dir` | `STUDYSYNC_ARTIFACTS_DIR` | `artifacts` |
 | `db_path` | `STUDYSYNC_DB_PATH` | `tutor_feedback.db` |
 | `rag_store_dir` | `STUDYSYNC_RAG_STORE_DIR` | `rag_store` |
-| `rag_embedding_model` | `STUDYSYNC_RAG_EMBED_MODEL` | `intfloat/multilingual-e5-small` |
+| `rag_embedding_model` | `STUDYSYNC_RAG_EMBED_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` |
 | `rag_max_upload_bytes` | *(constant)* | `15 * 1024 * 1024` (15 MB) |
 | `rag_max_personal_docs_per_student` | *(constant)* | `20` |
 | `gemini_model` | `GEMINI_MODEL` | `gemini-2.5-flash` |

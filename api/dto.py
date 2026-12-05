@@ -64,6 +64,15 @@ class RecommendationsDataDTO(BaseModel):
     clash_free_suggestions: list[list[str]] = Field(default_factory=list)
 
 
+def _clean_swagger_str(value: str | None) -> str | None:
+    if value is None:
+        return None
+    cleaned = value.strip()
+    if not cleaned or cleaned.lower() in {"string", "null", "none"}:
+        return None
+    return cleaned
+
+
 class ChatRequest(BaseModel):
     """Request body for POST /api/v1/advisor/chat."""
 
@@ -79,7 +88,21 @@ class ChatRequest(BaseModel):
     )
     student: StudentContext | None = None
     document_ids: list[str] | None = None
+    drive_url: str | None = None
     language: str = "ar"
+
+    @field_validator("drive_url")
+    @classmethod
+    def _clean_chat_drive_url(cls, value: str | None) -> str | None:
+        return _clean_swagger_str(value)
+
+    @field_validator("document_ids")
+    @classmethod
+    def _clean_chat_doc_ids(cls, values: list[str] | None) -> list[str] | None:
+        if values is None:
+            return None
+        cleaned = [c for v in values if (c := _clean_swagger_str(v))]
+        return cleaned or None
 
 
 class CourseFeedbackSubmitRequest(BaseModel):
@@ -185,6 +208,7 @@ class RagAskRequest(BaseModel):
     question: str = Field(..., min_length=1)
     course_code: str | None = None
     document_ids: list[str] | None = None
+    drive_url: str | None = None
     language: str = "ar"
     top_k: int = Field(default=5, ge=1, le=15)
 
@@ -194,6 +218,67 @@ class RagAskRequest(BaseModel):
         cleaned = value.strip()
         if not cleaned:
             raise ValueError("question cannot be blank.")
+        return cleaned
+
+    @field_validator("course_code", "drive_url")
+    @classmethod
+    def _clean_optional_fields(cls, value: str | None) -> str | None:
+        return _clean_swagger_str(value)
+
+    @field_validator("document_ids")
+    @classmethod
+    def _clean_doc_ids(cls, values: list[str] | None) -> list[str] | None:
+        if values is None:
+            return None
+        cleaned = [c for v in values if (c := _clean_swagger_str(v))]
+        return cleaned or None
+
+
+class RagDriveIngestRequest(BaseModel):
+    """Request body for POST /api/v1/rag/documents/from-drive."""
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "drive_url": "https://drive.google.com/drive/folders/1FCCqU3eWYd9dPOgWEx_HYKNGGvyFV4Fx?usp=drive_link",
+                "course_code": "MT366",
+                "file_name": "Lecture 6.pdf",
+                "refresh": False,
+            }
+        }
+    )
+
+    drive_url: str = Field(..., min_length=1)
+    course_code: str | None = None
+    file_name: str | None = None
+    refresh: bool = False
+
+    @field_validator("drive_url")
+    @classmethod
+    def _non_blank_drive_url(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("drive_url cannot be blank.")
+        return cleaned
+
+    @field_validator("course_code", "file_name")
+    @classmethod
+    def _clean_drive_optionals(cls, value: str | None) -> str | None:
+        return _clean_swagger_str(value)
+
+
+class AdminDriveIngestRequest(BaseModel):
+    """Request body for POST /api/v1/admin/courses/{course_code}/lectures-ingest-drive."""
+
+    drive_urls: list[str] = Field(..., min_length=1, max_length=20)
+    index_for_rag: bool = True
+
+    @field_validator("drive_urls")
+    @classmethod
+    def _strip_drive_urls(cls, values: list[str]) -> list[str]:
+        cleaned = [v.strip() for v in values if v and v.strip()]
+        if not cleaned:
+            raise ValueError("At least one non-empty Google Drive URL is required.")
         return cleaned
 
 

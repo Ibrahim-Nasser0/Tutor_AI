@@ -17,6 +17,7 @@ from api.dependencies import (
     verify_admin_access,
 )
 from api.dto import (
+    AdminDriveIngestRequest,
     AdminFeedbackDecisionRequest,
     AdminOpportunityIngestRequest,
     AdminRetrainRequest,
@@ -27,6 +28,11 @@ from ml.lecture_extractor import extract_course_lecture_profile
 from ml.trainer import train_ranker
 from opportunities.matcher import ClassifiedOpportunity
 from opportunities.trainer import train_opportunity_classifier
+from rag.drive_loader import (
+    download_google_drive_file,
+    list_google_drive_folder_entries,
+    parse_google_drive_url,
+)
 
 router = APIRouter(
     tags=["Admin & ML Operations"],
@@ -109,12 +115,12 @@ def import_feedback_csv(
     return {"success": True, "data": report.model_dump()}
 
 
-@router.post("/api/v1/admin/courses/{course_code}/lectures-ingest")
-def ingest_course_lectures(
+def _finalize_course_lecture_ingestion(
+    *,
     course_code: str,
-    files: list[UploadFile] = File(...),
-    index_for_rag: bool = Query(default=True),
-    container: AppContainer = Depends(get_container),
+    saved_files: list[tuple[Path, str]],
+    index_for_rag: bool,
+    container: AppContainer,
 ) -> dict[str, Any]:
     norm_code = normalize_course_code(course_code)
     course = container.repo.get_course(norm_code)
@@ -124,53 +130,34 @@ def ingest_course_lectures(
             "COURSE_NOT_FOUND",
             f"Course '{course_code}' not found in courses_master.json.",
         )
-    if not files:
-        raise ApiDomainError(
-            400, "BAD_REQUEST", "At least one .pdf or .pptx file is required."
-        )
 
-    saved_paths: list[Path] = []
+    profile = extract_course_lecture_profile([p for p, _ in saved_files])
     rag_indexed: list[dict[str, Any]] = []
     rag_warning: str | None = None
-    with tempfile.TemporaryDirectory() as tmp_dir:
-        for upload in files:
-            orig_name = Path(upload.filename or "lecture.pdf").name
-            suffix = Path(orig_name).suffix.lower()
-            if suffix not in {".pdf", ".pptx", ".txt"}:
-                raise ApiDomainError(
-                    422,
-                    "VALIDATION_ERROR",
-                    f"Unsupported lecture file type '{suffix}'. Allowed: .pdf, .pptx.",
-                )
-            dest = Path(tmp_dir) / orig_name
-            with dest.open("wb") as out:
-                shutil.copyfileobj(upload.file, out)
-            saved_paths.append(dest)
 
-        profile = extract_course_lecture_profile(saved_paths)
-        if index_for_rag:
-            for saved in saved_paths:
-                try:
-                    res = container.rag_store.ingest_file(
-                        file_path=saved,
-                        scope="official",
-                        owner_id="admin",
-                        course_code=norm_code,
-                        display_file_name=saved.name,
-                        is_admin=True,
-                    )
-                    rag_indexed.append(
-                        {
-                            "document_id": res.document.document_id,
-                            "file_name": res.document.file_name,
-                            "chunks_count": res.document.chunks_count,
-                            "deduplicated": res.deduplicated,
-                        }
-                    )
-                except Exception as exc:
-                    rag_warning = (
-                        f"RAG indexing skipped for '{saved.name}': {exc.__class__.__name__}"
-                    )
+    if index_for_rag:
+        for saved_path, display_name in saved_files:
+            try:
+                res = container.rag_store.ingest_file(
+                    file_path=saved_path,
+                    scope="official",
+                    owner_id="admin",
+                    course_code=norm_code,
+                    display_file_name=display_name,
+                    is_admin=True,
+                )
+                rag_indexed.append(
+                    {
+                        "document_id": res.document.document_id,
+                        "file_name": res.document.file_name,
+                        "chunks_count": res.document.chunks_count,
+                        "deduplicated": res.deduplicated,
+                    }
+                )
+            except Exception as exc:
+                rag_warning = (
+                    f"RAG indexing skipped for '{display_name}': {exc.__class__.__name__}"
+                )
 
     clf_input = f"{course.title_ar} {profile.extracted_text}"
     predicted_tracks = container.track_classifier.predict_tracks(clf_input)
@@ -209,6 +196,104 @@ def ingest_course_lectures(
             "rag_warning": rag_warning,
         },
     }
+
+
+@router.post("/api/v1/admin/courses/{course_code}/lectures-ingest")
+def ingest_course_lectures(
+    course_code: str,
+    files: list[UploadFile] = File(...),
+    index_for_rag: bool = Query(default=True),
+    container: AppContainer = Depends(get_container),
+) -> dict[str, Any]:
+    norm_code = normalize_course_code(course_code)
+    if container.repo.get_course(norm_code) is None:
+        raise ApiDomainError(
+            404,
+            "COURSE_NOT_FOUND",
+            f"Course '{course_code}' not found in courses_master.json.",
+        )
+    if not files:
+        raise ApiDomainError(
+            400, "BAD_REQUEST", "At least one .pdf or .pptx file is required."
+        )
+
+    saved_files: list[tuple[Path, str]] = []
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        for upload in files:
+            orig_name = Path(upload.filename or "lecture.pdf").name
+            suffix = Path(orig_name).suffix.lower()
+            if suffix not in {".pdf", ".pptx", ".txt"}:
+                raise ApiDomainError(
+                    422,
+                    "VALIDATION_ERROR",
+                    f"Unsupported lecture file type '{suffix}'. Allowed: .pdf, .pptx.",
+                )
+            dest = Path(tmp_dir) / orig_name
+            with dest.open("wb") as out:
+                shutil.copyfileobj(upload.file, out)
+            saved_files.append((dest, orig_name))
+
+        return _finalize_course_lecture_ingestion(
+            course_code=norm_code,
+            saved_files=saved_files,
+            index_for_rag=index_for_rag,
+            container=container,
+        )
+
+
+@router.post("/api/v1/admin/courses/{course_code}/lectures-ingest-drive")
+def ingest_course_lectures_from_drive(
+    course_code: str,
+    payload: AdminDriveIngestRequest,
+    container: AppContainer = Depends(get_container),
+) -> dict[str, Any]:
+    """Download official course lectures from Google Drive URLs, extract priors, and index for RAG."""
+    norm_code = normalize_course_code(course_code)
+    if container.repo.get_course(norm_code) is None:
+        raise ApiDomainError(
+            404,
+            "COURSE_NOT_FOUND",
+            f"Course '{course_code}' not found in courses_master.json.",
+        )
+
+    saved_files: list[tuple[Path, str]] = []
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        file_counter = 0
+        for drive_url in payload.drive_urls:
+            parsed_res = parse_google_drive_url(drive_url)
+            if parsed_res.resource_kind == "folder":
+                listing = list_google_drive_folder_entries(
+                    drive_url,
+                    http_client=container.rag_drive_http_client,
+                )
+                for entry in listing.entries:
+                    dl_dir = Path(tmp_dir) / f"item_{file_counter}"
+                    file_counter += 1
+                    downloaded = download_google_drive_file(
+                        entry.share_url,
+                        dl_dir,
+                        override_file_name=entry.title,
+                        max_bytes=container.rag_max_upload_bytes,
+                        http_client=container.rag_drive_http_client,
+                    )
+                    saved_files.append((downloaded.file_path, downloaded.file_name))
+            else:
+                dl_dir = Path(tmp_dir) / f"item_{file_counter}"
+                file_counter += 1
+                downloaded = download_google_drive_file(
+                    drive_url,
+                    dl_dir,
+                    max_bytes=container.rag_max_upload_bytes,
+                    http_client=container.rag_drive_http_client,
+                )
+                saved_files.append((downloaded.file_path, downloaded.file_name))
+
+        return _finalize_course_lecture_ingestion(
+            course_code=norm_code,
+            saved_files=saved_files,
+            index_for_rag=payload.index_for_rag,
+            container=container,
+        )
 
 
 @router.post("/api/v1/admin/ml/retrain")

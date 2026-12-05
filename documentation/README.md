@@ -53,5 +53,5 @@ flowchart LR
 
 1. **Strict Phase 1 / Phase 2 Separation**: All bylaw checks (`AcademicRuleEngine`), schedule clash solving (`ClashDetector`), and core advisor chat intents `1–8` stay 100% deterministic with zero LLM dependency.
 2. **Moderation Before Statistics**: Raw student reviews and imported CSV rows start as `pending_review` in `ModerationStore`; neither Bayesian posteriors nor batch ranker training include unapproved rows.
-3. **Zero-GPU Resource Budget**: Both ML classifiers (`scikit-learn` TF-IDF + LogisticRegression) and RAG embeddings (`fastembed` ONNX `intfloat/multilingual-e5-small` + ChromaDB `PersistentClient`) run cleanly on CPU within 4–8 GB RAM.
+3. **Zero-GPU Resource Budget**: Both ML classifiers (`scikit-learn` TF-IDF + LogisticRegression) and RAG embeddings (`fastembed` ONNX `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` + ChromaDB `PersistentClient`) run cleanly on CPU within 4–8 GB RAM.
 4. **Defense-in-Depth Security**: Personal student RAG documents are strictly isolated by `owner_id`, slide chunks are wrapped in sanitized `<lecture_context>` XML tags, and off-topic questions are blocked by both retrieval guardrails and prompt instructions.

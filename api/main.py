@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,7 +19,9 @@ from feedback.moderation_store import (
     FeedbackValidationError,
 )
 from rag.vector_store import (
+    RagExternalFetchError,
     RagNotFoundError,
+    RagPayloadTooLargeError,
     RagPermissionError,
     RagQuotaExceededError,
     RagStoreError,
@@ -110,6 +114,18 @@ def create_app(container=None) -> FastAPI:
     ) -> JSONResponse:
         return _error_response(429, "RAG_QUOTA_EXCEEDED", str(exc))
 
+    @app.exception_handler(RagPayloadTooLargeError)
+    async def handle_rag_payload_too_large(
+        _request: Request, exc: RagPayloadTooLargeError
+    ) -> JSONResponse:
+        return _error_response(413, "PAYLOAD_TOO_LARGE", str(exc))
+
+    @app.exception_handler(RagExternalFetchError)
+    async def handle_rag_external_fetch(
+        _request: Request, exc: RagExternalFetchError
+    ) -> JSONResponse:
+        return _error_response(502, "DRIVE_FETCH_FAILED", str(exc))
+
     @app.exception_handler(RagStoreError)
     async def handle_rag_store_error(
         _request: Request, exc: RagStoreError
@@ -148,12 +164,13 @@ def create_app(container=None) -> FastAPI:
 
     @app.exception_handler(Exception)
     async def handle_unexpected_error(
-        _request: Request, _exc: Exception
+        _request: Request, exc: Exception
     ) -> JSONResponse:
+        logging.getLogger(__name__).exception("Unhandled error in StudySync Tutor AI")
         return _error_response(
             500,
             "INTERNAL_SERVER_ERROR",
-            "An unexpected internal error occurred.",
+            f"An unexpected internal error occurred ({exc.__class__.__name__}).",
         )
 
     @app.get("/health", tags=["Health"])

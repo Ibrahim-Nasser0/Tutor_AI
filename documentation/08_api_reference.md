@@ -1,6 +1,6 @@
 # FastAPI Application & REST Reference (`api/`)
 
-> **Responsibility**: Wires Phase 1 and Phase 2 services inside `AppContainer` ([api/dependencies.py](../api/dependencies.py)), enforces authentication & StudySync standard JSON error envelopes ([api/main.py](../api/main.py)), and exposes 21 HTTP/SSE endpoints across 6 modular routers.
+> **Responsibility**: Wires Phase 1 and Phase 2 services inside `AppContainer` ([api/dependencies.py](../api/dependencies.py)), enforces authentication & StudySync standard JSON error envelopes ([api/main.py](../api/main.py)), and exposes 23 HTTP/SSE endpoints across 6 modular routers.
 
 ---
 
@@ -40,6 +40,7 @@ Registered domain handlers cover:
 - `422 VALIDATION_ERROR` (`RequestValidationError`, `FeedbackValidationError`, `RagValidationError`)
 - `429 RAG_QUOTA_EXCEEDED` (`> 20` personal student uploads)
 - `500 INTERNAL_SERVER_ERROR`
+- `502 DRIVE_FETCH_FAILED` (`RagExternalFetchError` on Google Drive network/HTTP 5xx errors)
 
 ---
 
@@ -52,7 +53,7 @@ Registered domain handlers cover:
 - `GET /api/v1/courses/{course_code}/intelligence?program_id=...`: Returns merged prerequisites, Bayesian ratings, lecture priors, tracks, and S2 schedules (`alias /api/v1/advisor/courses/{course_code}/intelligence` kept hidden from OpenAPI schema).
 
 ### Guided Advisor Chat (`api/routes/chat.py`)
-- `POST /api/v1/advisor/chat`: Body `ChatRequest` (`query` / `message`, optional `student`, `document_ids`, `language`). Routes intents `1–8` deterministically and intent `9` (`lecture_rag_qa`) to `rag_pipeline` using the requester's resolved identity.
+- `POST /api/v1/advisor/chat`: Body `ChatRequest` (`query` / `message`, optional `student`, `document_ids`, `drive_url`, `language`). Routes intents `1–8` deterministically and intent `9` (`lecture_rag_qa`) to `rag_pipeline` (auto-ingesting `drive_url` into student's personal store if provided).
 
 ### Feedback & Preferences & Opportunities (`api/routes/feedback.py`, `api/routes/opportunities.py`)
 - `POST /api/v1/feedback/courses` *(201 Created)*: Requires Bearer token or `student_id_hash`; inserts into `pending_review`.
@@ -61,11 +62,12 @@ Registered domain handlers cover:
 
 ### Lecture RAG Tutor (`api/routes/rag.py`)
 - `POST /api/v1/rag/documents?course_code=...`: Multipart `.pdf`/`.pptx`/`.txt`/`.md` personal upload (`<= 15 MB`). Streams bytes to disk while checking size before indexing.
+- `POST /api/v1/rag/documents/from-drive`: Body `RagDriveIngestRequest` (`drive_url` file or public folder URL, optional `course_code`, optional `file_name` to filter one file from a folder, `refresh`). Downloads & indexes as `personal` (`<= 15 MB`), skipping non-lecture extensions (e.g. `.xlsx`) inside folders.
 - `GET /api/v1/rag/documents?course_code=...&scope=official|personal`: Lists authorized docs.
 - `GET /api/v1/rag/documents/{document_id}`: Metadata for authorized doc (`403`/`404`).
 - `DELETE /api/v1/rag/documents/{document_id}`: Deletes personal upload (or official upload if `X-Admin-Token` matches `admin_token`).
-- `POST /api/v1/rag/ask`: Body `RagAskRequest` (`question`, `course_code`, `document_ids`, `language`, `top_k`).
-- `POST /api/v1/rag/ask/stream`: Returns `StreamingResponse(media_type="text/event-stream")` emitting `event: citations`, `event: token`, `event: done`.
+- `POST /api/v1/rag/ask`: Body `RagAskRequest` (`question`, optional `course_code`, `document_ids`, `drive_url`, `language`, `top_k`).
+- `POST /api/v1/rag/ask/stream`: Returns `StreamingResponse(media_type="text/event-stream")` emitting `event: citations`, `event: token`, `event: done` (supports optional `drive_url`).
 - `POST /api/v1/rag/documents/{document_id}/summarize`: Body `RagSummarizeRequest` (`mode`, `language`).
 - `POST /api/v1/rag/documents/{document_id}/study-pack`: Body `RagStudyPackRequest` (`num_questions`, `num_flashcards`, `difficulty`, `language`).
 
@@ -74,6 +76,7 @@ Registered domain handlers cover:
 - `PATCH /api/v1/admin/feedback/{feedback_id}`: Body `AdminFeedbackDecisionRequest` (`decision="approved"|"rejected"`, optional `moderated_advice` / `rejection_reason`).
 - `POST /api/v1/admin/feedback/import-csv?term_id=...&checkpoint_phase=finalExam`: Imports survey CSV into `pending_review`.
 - `POST /api/v1/admin/courses/{course_code}/lectures-ingest?index_for_rag=true`: Extracts syllabus priors/tracks AND indexes official lectures into `rag_store` when `index_for_rag=true`.
+- `POST /api/v1/admin/courses/{course_code}/lectures-ingest-drive`: Body `AdminDriveIngestRequest` (`drive_urls`, `index_for_rag=true`); downloads official lectures from public Google Drive links, updates course priors, and indexes them as `scope="official"`.
 - `POST /api/v1/admin/ml/retrain`: Body `AdminRetrainRequest` (`min_approved_rows`, `model_type="ridge"|"gbr"`).
 - `POST /api/v1/admin/opportunities/ingest`: Body `AdminOpportunityIngestRequest` (`source_url`, `raw_text`, `html`, `overrides`). Returns `409 DUPLICATE_OPPORTUNITY` on duplicates or `{stored: false, reason: "confidence_below_threshold"}` below `0.60`.
 - `POST /api/v1/admin/opportunities/retrain`: Retrains `OpportunityTrackClassifier` and hot-reloads it in `AppContainer`.

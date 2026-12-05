@@ -16,7 +16,13 @@ from api.dependencies import (
     get_container,
     resolve_student_identity,
 )
-from api.dto import RagAskRequest, RagStudyPackRequest, RagSummarizeRequest
+from api.dto import (
+    RagAskRequest,
+    RagDriveIngestRequest,
+    RagStudyPackRequest,
+    RagSummarizeRequest,
+)
+from rag.drive_loader import ingest_drive_url_into_store
 from rag.pipeline import format_sse_event
 from rag.schemas import RagScope
 
@@ -77,6 +83,54 @@ def upload_personal_lecture(
     return {"success": True, "data": result.model_dump()}
 
 
+@router.post("/api/v1/rag/documents/from-drive")
+def import_personal_lecture_from_drive(
+    payload: RagDriveIngestRequest,
+    authorization: str | None = Header(default=None),
+    container: AppContainer = Depends(get_container),
+) -> dict[str, Any]:
+    """Download and index a public Google Drive / Docs / Slides lecture for the student."""
+    student_id = resolve_student_identity(authorization=authorization, require_auth=False)
+    result = ingest_drive_url_into_store(
+        store=container.rag_store,
+        drive_url=payload.drive_url,
+        scope="personal",
+        owner_id=student_id,
+        course_code=payload.course_code,
+        override_file_name=payload.file_name,
+        is_admin=False,
+        refresh=payload.refresh,
+        max_bytes=container.rag_max_upload_bytes,
+        http_client=container.rag_drive_http_client,
+    )
+    return {"success": True, "data": result.model_dump()}
+
+
+def _resolve_ask_document_ids(
+    payload: RagAskRequest,
+    student_id: str,
+    container: AppContainer,
+) -> list[str] | None:
+    doc_ids = list(payload.document_ids) if payload.document_ids is not None else None
+    if payload.drive_url and payload.drive_url.strip():
+        res = ingest_drive_url_into_store(
+            store=container.rag_store,
+            drive_url=payload.drive_url,
+            scope="personal",
+            owner_id=student_id,
+            course_code=payload.course_code,
+            is_admin=False,
+            max_bytes=container.rag_max_upload_bytes,
+            http_client=container.rag_drive_http_client,
+        )
+        combined = list(doc_ids or [])
+        for doc in res.documents:
+            if doc.document_id not in combined:
+                combined.append(doc.document_id)
+        return combined
+    return doc_ids
+
+
 @router.get("/api/v1/rag/documents")
 def list_accessible_lectures(
     course_code: str | None = Query(default=None),
@@ -135,11 +189,12 @@ def ask_lectures(
 ) -> dict[str, Any]:
     """Answer a student question strictly from authorized lectures with page citations."""
     student_id = resolve_student_identity(authorization=authorization, require_auth=False)
+    effective_doc_ids = _resolve_ask_document_ids(payload, student_id, container)
     answer = container.rag_pipeline.answer_question(
         question=payload.question,
         requester_id=student_id,
         course_code=payload.course_code,
-        document_ids=payload.document_ids,
+        document_ids=effective_doc_ids,
         language=payload.language,
         top_k=payload.top_k,
     )
@@ -154,13 +209,14 @@ def stream_ask_lectures(
 ) -> StreamingResponse:
     """Stream citations, explanation tokens, and completion metadata as Server-Sent Events."""
     student_id = resolve_student_identity(authorization=authorization, require_auth=False)
+    effective_doc_ids = _resolve_ask_document_ids(payload, student_id, container)
 
     def _event_generator() -> Iterator[str]:
         for event_name, event_payload in container.rag_pipeline.stream_answer(
             question=payload.question,
             requester_id=student_id,
             course_code=payload.course_code,
-            document_ids=payload.document_ids,
+            document_ids=effective_doc_ids,
             language=payload.language,
             top_k=payload.top_k,
         ):

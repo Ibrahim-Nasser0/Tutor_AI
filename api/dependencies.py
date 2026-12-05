@@ -74,7 +74,9 @@ class AppContainer:
         rag_llm: LLMGateway | None = None,
         rag_max_upload_bytes: int | None = None,
         rag_max_personal_docs_per_student: int | None = None,
+        rag_drive_http_client: Any | None = None,
     ) -> None:
+        self.rag_drive_http_client = rag_drive_http_client
         self.dataset_dir = Path(dataset_dir or SETTINGS.dataset_dir)
         self.opportunities_dir = Path(
             opportunities_dir or SETTINGS.opportunities_dataset_dir

@@ -6,6 +6,7 @@ from collections.abc import Iterator
 import json
 from pathlib import Path
 
+import httpx
 import pymupdf
 import pytest
 from fastapi.testclient import TestClient
@@ -124,10 +125,12 @@ def test_health_and_openapi_docs(client: TestClient) -> None:
         "/api/v1/admin/feedback/{feedback_id}",
         "/api/v1/admin/feedback/import-csv",
         "/api/v1/admin/courses/{course_code}/lectures-ingest",
+        "/api/v1/admin/courses/{course_code}/lectures-ingest-drive",
         "/api/v1/admin/ml/retrain",
         "/api/v1/admin/opportunities/ingest",
         "/api/v1/admin/opportunities/retrain",
         "/api/v1/rag/documents",
+        "/api/v1/rag/documents/from-drive",
         "/api/v1/rag/documents/{document_id}",
         "/api/v1/rag/ask",
         "/api/v1/rag/ask/stream",
@@ -592,3 +595,247 @@ def test_rag_api_endpoints_sse_isolation_size_limit_and_study_pack(
     assert del_resp.json()["data"]["deleted"] is True
     _assert_error_envelope(client.get(f"/api/v1/rag/documents/{doc_a_id}", headers=headers_a), 404, "DOCUMENT_NOT_FOUND")
     assert admin_headers["X-Admin-Token"] == "secret-admin-token"
+
+
+def test_google_drive_rag_and_admin_ingest_endpoints(tmp_path: Path) -> None:
+    slides_bytes = _build_sample_pptx_bytes(
+        "Trees & AVL Rotations",
+        "أشجار البحث المتوازنة AVL Trees maintain O(log n) height using rotations.",
+    )
+    pdf_doc = pymupdf.open()
+    p1 = pdf_doc.new_page()
+    p1.insert_text((60, 60), "Neural Networks Lecture\ndef relu(x): return max(0, x)")
+    pdf_bytes = pdf_doc.tobytes()
+    pdf_doc.close()
+
+    def _drive_handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "1DriveSlidesLectureA" in url:
+            return httpx.Response(
+                200,
+                headers={
+                    "content-type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                    "content-disposition": 'attachment; filename="avl_trees_drive.pptx"',
+                },
+                content=slides_bytes,
+            )
+        if "1DriveOfficialPdfB" in url:
+            return httpx.Response(
+                200,
+                headers={
+                    "content-type": "application/pdf",
+                    "content-disposition": 'attachment; filename="mt388_nn_drive.pdf"',
+                },
+                content=pdf_bytes,
+            )
+        if "1TooLargeDrivePdf" in url:
+            return httpx.Response(
+                200,
+                headers={"content-type": "application/pdf"},
+                content=b"%PDF-1.4\n" + b"Z" * 500,
+            )
+        if "/embeddedfolderview?id=1FCCqU3eWYd9dPOgWEx_HYKNGGvyFV4Fx" in url:
+            folder_html = """<html><head><title>Database Systems 2026</title></head><body>
+            <div class="flip-entries">
+              <div class="flip-entry"><div class="flip-entry-info">
+                <a href="https://drive.google.com/file/d/1DriveOfficialPdfB/view?usp=drive_web">
+                  <div class="flip-entry-title">Lecture 6.pdf</div>
+                </a>
+              </div></div>
+              <div class="flip-entry"><div class="flip-entry-info">
+                <a href="https://drive.google.com/file/d/1FolderSlidesX/view?usp=drive_web">
+                  <div class="flip-entry-title">Week 1.pptx</div>
+                </a>
+              </div></div>
+              <div class="flip-entry"><div class="flip-entry-info">
+                <a href="https://drive.google.com/file/d/1ScoresSheetY/view?usp=drive_web">
+                  <div class="flip-entry-title">Scores.xlsx</div>
+                </a>
+              </div></div>
+            </div></body></html>"""
+            return httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"}, text=folder_html)
+        if "1FolderSlidesX" in url:
+            return httpx.Response(
+                200,
+                headers={"content-type": "application/vnd.openxmlformats-officedocument.presentationml.presentation"},
+                content=slides_bytes,
+            )
+        return httpx.Response(404, text="Not Found")
+
+    mock_http = httpx.Client(transport=httpx.MockTransport(_drive_handler), follow_redirects=True)
+    container = AppContainer(
+        db_path=tmp_path / "drive_api_test.db",
+        artifacts_dir=Path("artifacts"),
+        admin_token="secret-admin-token",
+        seed_gold_opportunities=False,
+        rag_store_dir=tmp_path / "drive_rag_store",
+        rag_embedder=LocalHashEmbeddingBackend(dim=256),
+        rag_llm=LLMGateway(providers=[_ApiContractFakeLLM()]),
+        rag_max_upload_bytes=15 * 1024 * 1024,
+        rag_drive_http_client=mock_http,
+    )
+    drive_client = TestClient(create_app(container=container))
+
+    headers_a = {"Authorization": "Bearer drive-stu-a"}
+    headers_b = {"Authorization": "Bearer drive-stu-b"}
+    admin_headers = {"X-Admin-Token": "secret-admin-token"}
+
+    try:
+        # 1. SSRF / non-Drive URL rejected cleanly with 422 VALIDATION_ERROR.
+        bad_url_resp = drive_client.post(
+            "/api/v1/rag/documents/from-drive",
+            headers=headers_a,
+            json={"drive_url": "http://127.0.0.1:8000/internal.pdf"},
+        )
+        _assert_error_envelope(bad_url_resp, 422, "VALIDATION_ERROR")
+
+        # 2. Student A imports Google Slides lecture via Drive link.
+        slides_url = "https://docs.google.com/presentation/d/1DriveSlidesLectureA/edit?usp=sharing"
+        imp_resp = drive_client.post(
+            "/api/v1/rag/documents/from-drive",
+            headers=headers_a,
+            json={"drive_url": slides_url, "course_code": "CS301"},
+        )
+        assert imp_resp.status_code == 200
+        imp_data = imp_resp.json()["data"]
+        assert imp_data["deduplicated"] is False
+        doc_id = imp_data["document"]["document_id"]
+        assert imp_data["document"]["file_name"] == "avl_trees_drive.pptx"
+        assert imp_data["document"]["course_code"] == "CS301"
+
+        # Student B stays isolated (403 FORBIDDEN).
+        _assert_error_envelope(
+            drive_client.get(f"/api/v1/rag/documents/{doc_id}", headers=headers_b),
+            403,
+            "FORBIDDEN",
+        )
+
+        # 3. Direct one-shot Ask & Stream & Advisor Chat with drive_url work immediately.
+        ask_drive = drive_client.post(
+            "/api/v1/rag/ask",
+            headers=headers_a,
+            json={
+                "question": "كيف تحافظ أشجار AVL Trees على التوازن؟",
+                "course_code": "CS301",
+                "drive_url": slides_url,
+            },
+        )
+        assert ask_drive.status_code == 200
+        assert ask_drive.json()["data"]["grounded"] is True
+        assert ask_drive.json()["data"]["citations"][0]["document_id"] == doc_id
+
+        with drive_client.stream(
+            "POST",
+            "/api/v1/rag/ask/stream",
+            headers=headers_a,
+            json={
+                "question": "ما تعقيد AVL Trees؟",
+                "course_code": "CS301",
+                "drive_url": slides_url,
+            },
+        ) as sse_resp:
+            assert sse_resp.status_code == 200
+            sse_text = "".join(sse_resp.iter_text())
+        assert "event: citations\n" in sse_text
+        assert "event: done\n" in sse_text
+
+        chat_drive = drive_client.post(
+            "/api/v1/advisor/chat",
+            headers=headers_a,
+            json={
+                "query": "اشرحلي AVL Trees",
+                "drive_url": slides_url,
+            },
+        )
+        assert chat_drive.status_code == 200
+        assert chat_drive.json()["data"]["intent"] == "lecture_rag_qa"
+        assert chat_drive.json()["data"]["data"]["grounded"] is True
+
+        # 4. Admin ingests official course lecture from Drive link (requires Admin token -> 403 otherwise).
+        drive_file_url = "https://drive.google.com/file/d/1DriveOfficialPdfB/view?usp=sharing"
+        _assert_error_envelope(
+            drive_client.post(
+                "/api/v1/admin/courses/MT388/lectures-ingest-drive",
+                json={"drive_urls": [drive_file_url]},
+            ),
+            403,
+            "FORBIDDEN",
+        )
+        adm_resp = drive_client.post(
+            "/api/v1/admin/courses/MT388/lectures-ingest-drive",
+            headers=admin_headers,
+            json={"drive_urls": [drive_file_url], "index_for_rag": True},
+        )
+        assert adm_resp.status_code == 200
+        adm_data = adm_resp.json()["data"]
+        assert adm_data["course_code"] == "MT388"
+        assert adm_data["rag_indexed_count"] == 1
+        assert adm_data["rag_indexed"][0]["file_name"] == "mt388_nn_drive.pdf"
+
+        # Student B can now see the official MT388 lecture imported from Drive.
+        docs_b = drive_client.get("/api/v1/rag/documents?course_code=MT388", headers=headers_b)
+        assert docs_b.status_code == 200
+        assert any(d["file_name"] == "mt388_nn_drive.pdf" and d["scope"] == "official" for d in docs_b.json()["data"])
+
+        # 5. Oversized Drive stream enforces 413 PAYLOAD_TOO_LARGE cleanly.
+        tiny_container = AppContainer(
+            db_path=tmp_path / "tiny_drive.db",
+            artifacts_dir=Path("artifacts"),
+            seed_gold_opportunities=False,
+            rag_store_dir=tmp_path / "tiny_drive_rag",
+            rag_embedder=LocalHashEmbeddingBackend(dim=128),
+            rag_llm=LLMGateway(providers=[_ApiContractFakeLLM()]),
+            rag_max_upload_bytes=200,
+            rag_drive_http_client=mock_http,
+        )
+        too_big = TestClient(create_app(container=tiny_container)).post(
+            "/api/v1/rag/documents/from-drive",
+            headers=headers_a,
+            json={"drive_url": "https://drive.google.com/file/d/1TooLargeDrivePdf/view"},
+        )
+        _assert_error_envelope(too_big, 413, "PAYLOAD_TOO_LARGE")
+
+        # 6. Public Google Drive folder URL works cleanly with file_name filter & Swagger "string" cleanup.
+        folder_url = "https://drive.google.com/drive/folders/1FCCqU3eWYd9dPOgWEx_HYKNGGvyFV4Fx?usp=drive_link"
+        folder_single = drive_client.post(
+            "/api/v1/rag/documents/from-drive",
+            headers=headers_a,
+            json={
+                "drive_url": folder_url,
+                "course_code": "MT366",
+                "file_name": "file:///C:/Users/IBRAHIM/Downloads/Lecture%206.pdf",
+                "refresh": False,
+            },
+        )
+        assert folder_single.status_code == 200
+        fs_data = folder_single.json()["data"]
+        assert fs_data["source_kind"] == "folder"
+        assert fs_data["document"]["file_name"] == "Lecture 6.pdf"
+        assert fs_data["document"]["course_code"] == "MT366"
+
+        # Swagger placeholder "string" in file_name -> ingests all supported files in folder & skips .xlsx.
+        folder_all = drive_client.post(
+            "/api/v1/rag/documents/from-drive",
+            headers=headers_b,
+            json={
+                "drive_url": folder_url,
+                "course_code": "MT366",
+                "file_name": "string",
+            },
+        )
+        assert folder_all.status_code == 200
+        fa_data = folder_all.json()["data"]
+        assert fa_data["source_kind"] == "folder"
+        assert {d["file_name"] for d in fa_data["documents"]} == {"Lecture 6.pdf", "Week 1.pptx"}
+        assert any(s["file_name"] == "Scores.xlsx" for s in fa_data["skipped_files"])
+
+        # Admin Drive ingest accepts folder links too.
+        adm_folder = drive_client.post(
+            "/api/v1/admin/courses/MT388/lectures-ingest-drive",
+            headers=admin_headers,
+            json={"drive_urls": [folder_url], "index_for_rag": True},
+        )
+        assert adm_folder.status_code == 200
+        assert adm_folder.json()["data"]["rag_indexed_count"] == 2
+    finally:
+        mock_http.close()

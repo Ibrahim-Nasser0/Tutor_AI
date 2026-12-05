@@ -48,14 +48,14 @@ STUDYSYNC_ADMIN_TOKEN=your_secret_admin_token
 ```
 Expected baseline:
 - `DATASET VALIDATION PASSED!` (`124` master courses, `180` S2 schedule sessions, `15` exam conduct rules, `44` gold + `1,364` silver opportunity samples).
-- `59 passed` across unit, pipeline, and FastAPI contract tests (tests run offline using `LocalHashEmbeddingBackend` and mock LLM adapters).
+- `63 passed` across unit, pipeline, and FastAPI contract tests (tests run offline using `LocalHashEmbeddingBackend`, `httpx.MockTransport`, and mock LLM adapters).
 
 ### 4. Start the FastAPI Server
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn api.main:app --reload
 ```
 Open Swagger UI at **http://127.0.0.1:8000/docs** (or health probe at **http://127.0.0.1:8000/health**).
-> On the very first real online RAG upload/query using `FastEmbedBackend`, `fastembed` downloads and caches `intfloat/multilingual-e5-small` (~180 MB RAM quantized ONNX model) automatically.
+> On the very first real online RAG upload/query using `FastEmbedBackend`, `fastembed` downloads and caches `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (`~0.22 GB`, 384-dim multilingual ONNX model) automatically.
 
 ---
 
@@ -71,7 +71,7 @@ Open Swagger UI at **http://127.0.0.1:8000/docs** (or health probe at **http://1
 | `OPENROUTER_MODEL` | `openrouter/free` | Override OpenRouter fallback model ID |
 | `RAG_LLM_TIMEOUT_SECONDS` | `30.0` | Timeout in seconds for Groq/OpenRouter HTTP calls |
 | `STUDYSYNC_RAG_STORE_DIR` | `./rag_store` | Directory holding `rag_meta.db` (SQLite) and `chroma/` vectors |
-| `STUDYSYNC_RAG_EMBED_MODEL` | `intfloat/multilingual-e5-small` | FastEmbed ONNX multilingual embedding model |
+| `STUDYSYNC_RAG_EMBED_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | FastEmbed ONNX multilingual embedding model |
 | `STUDYSYNC_ADMIN_TOKEN` | *(unset)* | Token checked via `X-Admin-Token` or Bearer auth on `/api/v1/admin/*` |
 | `STUDYSYNC_DB_PATH` | `./tutor_feedback.db` | SQLite database for moderation, stats, priors, preferences & opportunities |
 | `STUDYSYNC_DATASET_DIR` | `./dataset/canonical` | Canonical bylaw, courses, plans, FAQs & schedule JSON directory |
@@ -107,17 +107,20 @@ Additional RAG safeguards configured in [config/settings.py](config/settings.py)
 | **Opportunities** | `PATCH /api/v1/me/track-preferences` | Save student track selections and alert scope |
 | **Opportunities** | `GET /api/v1/tracks/opportunities` | List classified opportunities (`?track=ai_ml` or `?matched_only=true`) |
 | **Lecture RAG** | `POST /api/v1/rag/documents` | Upload personal `.pdf`/`.pptx`/`.txt`/`.md` lecture (`?course_code=CS301`) |
+| **Lecture RAG** | `POST /api/v1/rag/documents` | Upload personal `.pdf`/`.pptx`/`.txt`/`.md` lecture (`?course_code=CS301`) |
+| **Lecture RAG** | `POST /api/v1/rag/documents/from-drive` | Download & index public Google Drive file, Slides, Docs, or public Folder (`file_name` filters folder or omitted indexes all lectures) |
 | **Lecture RAG** | `GET /api/v1/rag/documents` | List authorized `official` + requester's `personal` documents (`?course_code=...&scope=...`) |
 | **Lecture RAG** | `GET /api/v1/rag/documents/{document_id}` | Fetch authorized lecture document metadata |
 | **Lecture RAG** | `DELETE /api/v1/rag/documents/{document_id}` | Delete student's own personal upload (or official lecture with valid `X-Admin-Token`) |
-| **Lecture RAG** | `POST /api/v1/rag/ask` | Grounded Q&A with mandatory slide/page citations, caching & hallucination guardrail |
-| **Lecture RAG** | `POST /api/v1/rag/ask/stream` | `text/event-stream` SSE streaming (`citations` -> `token` -> `done`) |
+| **Lecture RAG** | `POST /api/v1/rag/ask` | Grounded Q&A (supports optional one-shot `drive_url`) with page citations & caching |
+| **Lecture RAG** | `POST /api/v1/rag/ask/stream` | `text/event-stream` SSE streaming (`citations` -> `token` -> `done`, optional `drive_url`) |
 | **Lecture RAG** | `POST /api/v1/rag/documents/{document_id}/summarize` | Cached lecture summary (`mode`: `"quick" \| "detailed" \| "exam_revision"`) |
 | **Lecture RAG** | `POST /api/v1/rag/documents/{document_id}/study-pack` | Structured 4-choice MCQs + Flashcards (`num_questions`, `num_flashcards`, `difficulty`) |
 | **Admin** | `GET /api/v1/admin/feedback` | List feedback queue (`?status=pending_review\|approved\|rejected\|all`) |
 | **Admin** | `PATCH /api/v1/admin/feedback/{feedback_id}` | Approve or reject feedback and recompute Bayesian posteriors |
 | **Admin** | `POST /api/v1/admin/feedback/import-csv` | Bulk import Google Sheet feedback CSV (ignores `sample_ignore`, enforces `pending_review`) |
 | **Admin** | `POST /api/v1/admin/courses/{course_code}/lectures-ingest` | Extract syllabus priors/topics and index official lectures into RAG (`?index_for_rag=true`) |
+| **Admin** | `POST /api/v1/admin/courses/{course_code}/lectures-ingest-drive` | Ingest official course lectures directly from public Google Drive links |
 | **Admin** | `POST /api/v1/admin/ml/retrain` | Retrain personalized course ranker (promoted only if rows >= threshold & NDCG@5 gate passes) |
 | **Admin** | `POST /api/v1/admin/opportunities/ingest` | Extract, deduplicate (`409` on duplicate), and classify external opportunity (`raw_text`/`html`/`source_url`) |
 | **Admin** | `POST /api/v1/admin/opportunities/retrain` | Retrain the 15-track external opportunities classifier |
@@ -217,6 +220,7 @@ Every API failure returns a consistent StudySync error envelope:
 | `422` | `VALIDATION_ERROR` | Invalid fields, blank RAG query, unsupported file extension, image-only empty PDF |
 | `429` | `RAG_QUOTA_EXCEEDED` | Student reached the `20` personal uploaded lecture limit |
 | `500` | `INTERNAL_SERVER_ERROR` | Unhandled server exception |
+| `502` | `DRIVE_FETCH_FAILED` | Upstream HTTP failure/timeout reaching Google Drive |
 
 ---
 
@@ -275,6 +279,7 @@ Tutor AI/
 ├── rag/                                   # Phase 2 Bilingual Lecture RAG subsystem
 │   ├── schemas.py
 │   ├── chunker.py
+│   ├── drive_loader.py                    # Public Google Drive / Docs / Slides safe downloader
 │   ├── vector_store.py
 │   ├── llm_client.py
 │   ├── pipeline.py
@@ -291,7 +296,7 @@ Tutor AI/
 │       ├── opportunities.py
 │       └── admin.py
 ├── artifacts/                             # Trained .joblib artifacts
-└── tests/                                 # 59 unit, RAG pipeline & API contract tests
+└── tests/                                 # 63 unit, RAG pipeline & API contract tests
     ├── test_rule_engine.py
     ├── test_clash_detector.py
     ├── test_bayesian_aggregator.py

@@ -43,7 +43,8 @@ class Settings:
         os.getenv("STUDYSYNC_RAG_STORE_DIR", str(BASE_DIR / "rag_store"))
     )
     rag_embedding_model: str = os.getenv(
-        "STUDYSYNC_RAG_EMBED_MODEL", "intfloat/multilingual-e5-small"
+        "STUDYSYNC_RAG_EMBED_MODEL",
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     )
     rag_max_upload_bytes: int = 15 * 1024 * 1024
     rag_max_personal_docs_per_student: int = 20
