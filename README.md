@@ -2,6 +2,8 @@
 
 > **One-liner**: Hybrid AI backend for **Suez Canal University — Faculty of Science (Credit Hours)** combining a **100% deterministic academic bylaw & timetable clash engine** (Phase 1) with a **CPU-friendly bilingual Arabic/English Lecture RAG Tutor** supporting page citations, SSE streaming, Map-Reduce summarization, and structured MCQ/Flashcard generation (Phase 2).
 
+> **Deep-Dive Module Docs**: Browse per-module architecture, formulas, and code references in [documentation/README.md](documentation/README.md).
+
 ---
 
 ## Core Features
@@ -228,6 +230,16 @@ Tutor AI/
 ├── docs/
 │   ├── AI_MODEL_IMPLEMENTATION_GUIDE.md   # Phase 1 blueprint, ML math & REST contract
 │   └── StudySync_Tutor_AI_Summary.pdf
+├── documentation/                         # Detailed module-by-module markdown documentation
+│   ├── README.md                          # Index, Mermaid architecture diagram & ADRs
+│   ├── 01_config_and_dataset.md
+│   ├── 02_academic_rule_engine.md
+│   ├── 03_ml_recommender_and_tracks.md
+│   ├── 04_feedback_moderation.md
+│   ├── 05_advisor_chat_router.md
+│   ├── 06_opportunities_pipeline.md
+│   ├── 07_lecture_rag_system.md
+│   └── 08_api_reference.md
 ├── config/
 │   └── settings.py                        # Runtime settings, .env loader, Bayesian & RAG limits
 ├── dataset/
