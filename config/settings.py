@@ -47,6 +47,11 @@ class Settings:
     )
     rag_max_upload_bytes: int = 15 * 1024 * 1024
     rag_max_personal_docs_per_student: int = 20
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    groq_model: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    openrouter_model: str = os.getenv("OPENROUTER_MODEL", "openrouter/free")
+    rag_llm_timeout_seconds: float = float(os.getenv("RAG_LLM_TIMEOUT_SECONDS", "30.0"))
+    rag_min_semantic_threshold: float = 0.015
 
     # Bayesian smoothing and batch ML thresholds (AI_MODEL_IMPLEMENTATION_GUIDE.md Section 3.1)
     bayesian_prior_weight: float = 5.0

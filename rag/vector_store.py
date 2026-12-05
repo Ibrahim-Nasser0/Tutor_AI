@@ -23,6 +23,7 @@ from sklearn.preprocessing import normalize as sklearn_normalize
 
 from config.settings import SETTINGS
 from engine.schemas import normalize_course_code
+from ml.lecture_extractor import BASIC_STOPWORDS
 from ml.text_utils import normalize_bilingual_text
 from rag.chunker import chunk_lecture_file, compute_file_hash
 from rag.schemas import LectureChunk, RagDocumentRecord, RagScope, RetrievedChunk
@@ -62,7 +63,7 @@ def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
-def tokenize_bilingual(text: str) -> list[str]:
+def tokenize_bilingual(text: str, *, drop_stopwords: bool = False) -> list[str]:
     """Tokenize Arabic and English lecture text for BM25 lexical matching."""
     normalized = normalize_bilingual_text(text)
     if not normalized:
@@ -77,7 +78,27 @@ def tokenize_bilingual(text: str) -> list[str]:
             for part in cleaned.split("_"):
                 if len(part) >= 2:
                     tokens.append(part)
-    return tokens
+    if not drop_stopwords or not tokens:
+        return tokens
+    filtered = [tok for tok in tokens if tok not in _NORMALIZED_QUERY_STOPWORDS]
+    return filtered or tokens
+
+
+_NORMALIZED_QUERY_STOPWORDS: frozenset[str] = frozenset(
+    normalize_bilingual_text(w)
+    for w in (
+        set(BASIC_STOPWORDS)
+        | {
+            "what", "how", "why", "when", "where", "which", "who", "whom",
+            "explain", "summarize", "summary", "please", "define", "is", "are",
+            "was", "were", "do", "does", "did", "a", "an", "of", "to", "in",
+            "on", "at", "by", "or", "as", "it", "be",
+            "ايه", "ازاي", "ليه", "امتى", "فين", "هل", "كيف", "متى", "أين",
+            "لماذا", "كم", "هو", "هي", "هم", "ان", "أن", "إن", "او", "و",
+            "اشرح", "لخص", "ملخص", "شرح", "عايز", "ممكن", "قولي", "عرف",
+        }
+    )
+)
 
 
 @runtime_checkable
@@ -749,7 +770,7 @@ class HybridLectureStore:
                 dense_ranks[chunk_id] = rank_idx
 
         # 2. Lexical BM25 search strictly over authorized candidate chunks.
-        query_tokens = tokenize_bilingual(cleaned_query)
+        query_tokens = tokenize_bilingual(cleaned_query, drop_stopwords=True)
         raw_bm25 = self._compute_bm25_scores(candidate_chunks, query_tokens)
         bm25_scores = {
             chunk.chunk_id: score
