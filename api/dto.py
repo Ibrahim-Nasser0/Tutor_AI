@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import AliasChoices, BaseModel, ConfigDict, Field
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator
 
 from engine.schemas import ClashConflict, ElectiveQuotaStatus, StudentContext
 from opportunities.matcher import AlertScope
+from rag.schemas import SummaryMode
 
 
 class ApiErrorDetail(BaseModel):
@@ -77,6 +78,8 @@ class ChatRequest(BaseModel):
         validation_alias=AliasChoices("query", "message"),
     )
     student: StudentContext | None = None
+    document_ids: list[str] | None = None
+    language: str = "ar"
 
 
 class CourseFeedbackSubmitRequest(BaseModel):
@@ -174,3 +177,37 @@ class AdminOpportunityIngestRequest(BaseModel):
     raw_text: str | None = None
     html: str | None = None
     overrides: dict[str, Any] | None = None
+
+
+class RagAskRequest(BaseModel):
+    """Request body for POST /api/v1/rag/ask and /api/v1/rag/ask/stream."""
+
+    question: str = Field(..., min_length=1)
+    course_code: str | None = None
+    document_ids: list[str] | None = None
+    language: str = "ar"
+    top_k: int = Field(default=5, ge=1, le=15)
+
+    @field_validator("question")
+    @classmethod
+    def _non_blank_question(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("question cannot be blank.")
+        return cleaned
+
+
+class RagSummarizeRequest(BaseModel):
+    """Request body for POST /api/v1/rag/documents/{document_id}/summarize."""
+
+    mode: SummaryMode = "quick"
+    language: str = "ar"
+
+
+class RagStudyPackRequest(BaseModel):
+    """Request body for POST /api/v1/rag/documents/{document_id}/study-pack."""
+
+    num_questions: int = Field(default=5, ge=1, le=20)
+    num_flashcards: int = Field(default=6, ge=0, le=30)
+    difficulty: Literal["easy", "medium", "hard"] = "medium"
+    language: str = "ar"

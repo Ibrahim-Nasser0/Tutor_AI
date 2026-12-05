@@ -9,12 +9,19 @@ from fastapi.responses import JSONResponse
 
 from api.dependencies import ApiDomainError
 from api.dto import ApiErrorDetail, ApiErrorResponse
-from api.routes import admin, advisor, chat, feedback, opportunities
+from api.routes import admin, advisor, chat, feedback, opportunities, rag
 from engine.dataset_loader import UnknownProgramError
 from feedback.moderation_store import (
     DuplicateFeedbackError,
     FeedbackNotFoundError,
     FeedbackValidationError,
+)
+from rag.vector_store import (
+    RagNotFoundError,
+    RagPermissionError,
+    RagQuotaExceededError,
+    RagStoreError,
+    RagValidationError,
 )
 
 
@@ -79,6 +86,36 @@ def create_app(container=None) -> FastAPI:
     ) -> JSONResponse:
         return _error_response(422, "VALIDATION_ERROR", str(exc))
 
+    @app.exception_handler(RagNotFoundError)
+    async def handle_rag_not_found(
+        _request: Request, exc: RagNotFoundError
+    ) -> JSONResponse:
+        return _error_response(404, "DOCUMENT_NOT_FOUND", str(exc))
+
+    @app.exception_handler(RagPermissionError)
+    async def handle_rag_permission(
+        _request: Request, exc: RagPermissionError
+    ) -> JSONResponse:
+        return _error_response(403, "FORBIDDEN", str(exc))
+
+    @app.exception_handler(RagValidationError)
+    async def handle_rag_validation(
+        _request: Request, exc: RagValidationError
+    ) -> JSONResponse:
+        return _error_response(422, "VALIDATION_ERROR", str(exc))
+
+    @app.exception_handler(RagQuotaExceededError)
+    async def handle_rag_quota(
+        _request: Request, exc: RagQuotaExceededError
+    ) -> JSONResponse:
+        return _error_response(429, "RAG_QUOTA_EXCEEDED", str(exc))
+
+    @app.exception_handler(RagStoreError)
+    async def handle_rag_store_error(
+        _request: Request, exc: RagStoreError
+    ) -> JSONResponse:
+        return _error_response(400, "RAG_STORE_ERROR", str(exc))
+
     @app.exception_handler(RequestValidationError)
     async def handle_request_validation(
         _request: Request, exc: RequestValidationError
@@ -103,6 +140,7 @@ def create_app(container=None) -> FastAPI:
             403: "FORBIDDEN",
             404: "NOT_FOUND",
             409: "CONFLICT",
+            413: "PAYLOAD_TOO_LARGE",
             422: "VALIDATION_ERROR",
         }
         code = code_map.get(exc.status_code, f"HTTP_{exc.status_code}")
@@ -124,6 +162,7 @@ def create_app(container=None) -> FastAPI:
 
     app.include_router(advisor.router)
     app.include_router(chat.router)
+    app.include_router(rag.router)
     app.include_router(feedback.router)
     app.include_router(opportunities.router)
     app.include_router(admin.router)

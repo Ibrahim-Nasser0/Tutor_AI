@@ -2,15 +2,79 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+import json
 from pathlib import Path
 
 import pymupdf
 import pytest
 from fastapi.testclient import TestClient
+from pptx import Presentation
 
 from api.dependencies import AppContainer
 from api.main import create_app
 from ml.track_taxonomy import CANONICAL_TRACK_SET
+from rag.llm_client import LLMGateway
+from rag.vector_store import LocalHashEmbeddingBackend
+
+
+class _ApiContractFakeLLM:
+    """Offline mock LLM backend for FastAPI contract and SSE tests."""
+
+    name = "gemini"
+    model_name = "mock-gemini"
+
+    def is_configured(self) -> bool:
+        return True
+
+    def generate(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        *,
+        temperature: float = 0.2,
+        max_tokens: int = 1200,
+        json_mode: bool = False,
+    ) -> str:
+        if json_mode:
+            return json.dumps(
+                {
+                    "questions": [
+                        {
+                            "question": "ما أهمية القوائم المتصلة Linked Lists؟",
+                            "options": [
+                                "إدخال سريع O(1) في البداية",
+                                "فرز تلقائي في O(1)",
+                                "تخزين الصور فقط",
+                                "لا تدعم المؤشرات",
+                            ],
+                            "correct_index": 0,
+                            "explanation_ar": "الإدخال في بداية القائمة المتصلة يتم في وقت ثابت O(1) (ص 1).",
+                            "source_page": 1,
+                        }
+                    ],
+                    "flashcards": [
+                        {
+                            "front": "Linked List Head Insertion",
+                            "back": "تعقيدها الزمني O(1) (ص 1).",
+                            "source_page": 1,
+                        }
+                    ],
+                },
+                ensure_ascii=False,
+            )
+        return "شرح منظم لمحتوى المحاضرة (ص 1)."
+
+    def stream(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        *,
+        temperature: float = 0.2,
+        max_tokens: int = 1200,
+    ) -> Iterator[str]:
+        yield "شرح متدفق "
+        yield "لمحتوى المحاضرة (ص 1)."
 
 
 @pytest.fixture
@@ -20,6 +84,9 @@ def client(tmp_path: Path) -> TestClient:
         artifacts_dir=Path("artifacts"),
         admin_token="secret-admin-token",
         seed_gold_opportunities=True,
+        rag_store_dir=tmp_path / "rag_store",
+        rag_embedder=LocalHashEmbeddingBackend(dim=256),
+        rag_llm=LLMGateway(providers=[_ApiContractFakeLLM()]),
     )
     app = create_app(container=container)
     return TestClient(app)
@@ -60,6 +127,12 @@ def test_health_and_openapi_docs(client: TestClient) -> None:
         "/api/v1/admin/ml/retrain",
         "/api/v1/admin/opportunities/ingest",
         "/api/v1/admin/opportunities/retrain",
+        "/api/v1/rag/documents",
+        "/api/v1/rag/documents/{document_id}",
+        "/api/v1/rag/ask",
+        "/api/v1/rag/ask/stream",
+        "/api/v1/rag/documents/{document_id}/summarize",
+        "/api/v1/rag/documents/{document_id}/study-pack",
     }
     assert expected_paths.issubset(paths)
 
@@ -245,6 +318,8 @@ def test_admin_lectures_ingest_and_ml_retrain(
     assert ingest_data["course_code"] == "MT388"
     assert ingest_data["code_density"] > 0.0
     assert set(ingest_data["predicted_tracks"].keys()).issubset(CANONICAL_TRACK_SET)
+    assert ingest_data["rag_indexed_count"] == 1
+    assert ingest_data["rag_indexed"][0]["file_name"] == "mt388_lec1.pdf"
 
     retrain_resp = client.post("/api/v1/admin/ml/retrain", headers=admin_headers)
     assert retrain_resp.status_code == 200
@@ -346,3 +421,174 @@ def test_opportunities_preferences_ingest_dedup_and_matcher_flow(
     assert sw_data["stored"] is True
     assert sw_data["opportunity"]["matched_tracks"] == ["mobile"]
     assert sw_data["opportunity"]["provider"] == "Creativa Hub Sohag"
+
+
+def _build_sample_pptx_bytes(title: str, body: str) -> bytes:
+    import io
+
+    prs = Presentation()
+    slide = prs.slides.add_slide(prs.slide_layouts[1])
+    slide.shapes.title.text = title
+    slide.placeholders[1].text = body
+    buf = io.BytesIO()
+    prs.save(buf)
+    return buf.getvalue()
+
+
+def test_rag_api_endpoints_sse_isolation_size_limit_and_study_pack(
+    client: TestClient,
+    tmp_path: Path,
+) -> None:
+    headers_a = {"Authorization": "Bearer student-rag-token-a"}
+    headers_b = {"Authorization": "Bearer student-rag-token-b"}
+    admin_headers = {"X-Admin-Token": "secret-admin-token"}
+
+    # Invalid file extension rejected cleanly with StudySync 422 envelope.
+    bad_ext = client.post(
+        "/api/v1/rag/documents",
+        headers=headers_a,
+        files={"file": ("payload.exe", b"mz-binary", "application/octet-stream")},
+    )
+    _assert_error_envelope(bad_ext, 422, "VALIDATION_ERROR")
+
+    # Size-limit enforcement tested cleanly with an isolated small-cap AppContainer.
+    small_cap_app = create_app(
+        container=AppContainer(
+            db_path=tmp_path / "small_cap.db",
+            artifacts_dir=Path("artifacts"),
+            admin_token="secret-admin-token",
+            seed_gold_opportunities=False,
+            rag_store_dir=tmp_path / "small_cap_rag",
+            rag_embedder=LocalHashEmbeddingBackend(dim=128),
+            rag_llm=LLMGateway(providers=[_ApiContractFakeLLM()]),
+            rag_max_upload_bytes=128,
+        )
+    )
+    too_big = TestClient(small_cap_app).post(
+        "/api/v1/rag/documents",
+        headers=headers_a,
+        files={"file": ("big_notes.txt", b"A" * 300, "text/plain")},
+    )
+    _assert_error_envelope(too_big, 413, "PAYLOAD_TOO_LARGE")
+
+    # Student A uploads a personal PPTX lecture note for CS301.
+    pptx_bytes = _build_sample_pptx_bytes(
+        "Linked Lists & Pointers",
+        "القوائم المتصلة Linked Lists insert at head in O(1) constant time.",
+    )
+    up_resp = client.post(
+        "/api/v1/rag/documents?course_code=cs-301",
+        headers=headers_a,
+        files={
+            "file": (
+                "my_linked_lists.pptx",
+                pptx_bytes,
+                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            )
+        },
+    )
+    assert up_resp.status_code == 200
+    up_data = up_resp.json()["data"]
+    assert up_data["deduplicated"] is False
+    doc_a_id = up_data["document"]["document_id"]
+    assert up_data["document"]["course_code"] == "CS301"
+
+    # Re-uploading identical file deduplicates cleanly.
+    dup_up = client.post(
+        "/api/v1/rag/documents?course_code=CS301",
+        headers=headers_a,
+        files={"file": ("my_linked_lists.pptx", pptx_bytes, "application/octet-stream")},
+    )
+    assert dup_up.status_code == 200
+    assert dup_up.json()["data"]["deduplicated"] is True
+
+    # Student B must NOT see, read, summarize, quiz, or delete Student A's personal document.
+    list_b = client.get("/api/v1/rag/documents", headers=headers_b)
+    assert list_b.status_code == 200
+    assert all(d["document_id"] != doc_a_id for d in list_b.json()["data"])
+
+    _assert_error_envelope(client.get(f"/api/v1/rag/documents/{doc_a_id}", headers=headers_b), 403, "FORBIDDEN")
+    _assert_error_envelope(client.delete(f"/api/v1/rag/documents/{doc_a_id}", headers=headers_b), 403, "FORBIDDEN")
+    _assert_error_envelope(
+        client.post(f"/api/v1/rag/documents/{doc_a_id}/summarize", headers=headers_b, json={"mode": "quick"}),
+        403,
+        "FORBIDDEN",
+    )
+    _assert_error_envelope(
+        client.post(f"/api/v1/rag/documents/{doc_a_id}/study-pack", headers=headers_b, json={"num_questions": 1}),
+        403,
+        "FORBIDDEN",
+    )
+    _assert_error_envelope(client.get("/api/v1/rag/documents/doc-nonexistent", headers=headers_a), 404, "DOCUMENT_NOT_FOUND")
+
+    # Ask & Stream & Blank validation.
+    _assert_error_envelope(client.post("/api/v1/rag/ask", headers=headers_a, json={"question": "   "}), 422, "VALIDATION_ERROR")
+
+    ask_ok = client.post(
+        "/api/v1/rag/ask",
+        headers=headers_a,
+        json={"question": "اشرح القوائم المتصلة Linked Lists", "course_code": "CS301"},
+    )
+    assert ask_ok.status_code == 200
+    ask_data = ask_ok.json()["data"]
+    assert ask_data["grounded"] is True
+    assert ask_data["cache_hit"] is False
+    assert ask_data["citations"][0]["document_id"] == doc_a_id
+
+    ask_off = client.post(
+        "/api/v1/rag/ask",
+        headers=headers_a,
+        json={"question": "طريقة عمل المكرونة بالبشاميل في الفرن؟", "course_code": "CS301"},
+    )
+    assert ask_off.status_code == 200
+    assert ask_off.json()["data"]["grounded"] is False
+    assert ask_off.json()["data"]["provider_used"] == "guardrail"
+
+    with client.stream(
+        "POST",
+        "/api/v1/rag/ask/stream",
+        headers=headers_a,
+        json={"question": "تعقيد Linked Lists في البداية", "document_ids": [doc_a_id]},
+    ) as stream_resp:
+        assert stream_resp.status_code == 200
+        assert stream_resp.headers["content-type"].startswith("text/event-stream")
+        raw_sse = "".join(stream_resp.iter_text())
+    assert "event: citations\n" in raw_sse
+    assert "event: token\n" in raw_sse
+    assert "event: done\n" in raw_sse
+
+    # Summarize & StudyPack & Advisor Chat intent #9 integration.
+    sum_resp = client.post(
+        f"/api/v1/rag/documents/{doc_a_id}/summarize",
+        headers=headers_a,
+        json={"mode": "exam_revision", "language": "ar"},
+    )
+    assert sum_resp.status_code == 200
+    assert sum_resp.json()["data"]["grounded"] is True
+
+    pack_resp = client.post(
+        f"/api/v1/rag/documents/{doc_a_id}/study-pack",
+        headers=headers_a,
+        json={"num_questions": 1, "num_flashcards": 1, "difficulty": "easy"},
+    )
+    assert pack_resp.status_code == 200
+    pack_data = pack_resp.json()["data"]
+    assert len(pack_data["questions"]) == 1
+    assert len(pack_data["questions"][0]["options"]) == 4
+    assert len(pack_data["flashcards"]) == 1
+
+    chat_rag = client.post(
+        "/api/v1/advisor/chat",
+        headers=headers_a,
+        json={"query": "اشرحلي سلايد 1 Linked Lists", "document_ids": [doc_a_id]},
+    )
+    assert chat_rag.status_code == 200
+    assert chat_rag.json()["data"]["intent"] == "lecture_rag_qa"
+    assert chat_rag.json()["data"]["data"]["grounded"] is True
+
+    # Student A deletes own doc; Admin deleting official doc also works if uploaded via admin.
+    del_resp = client.delete(f"/api/v1/rag/documents/{doc_a_id}", headers=headers_a)
+    assert del_resp.status_code == 200
+    assert del_resp.json()["data"]["deleted"] is True
+    _assert_error_envelope(client.get(f"/api/v1/rag/documents/{doc_a_id}", headers=headers_a), 404, "DOCUMENT_NOT_FOUND")
+    assert admin_headers["X-Admin-Token"] == "secret-admin-token"

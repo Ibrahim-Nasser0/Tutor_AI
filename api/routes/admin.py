@@ -113,6 +113,7 @@ def import_feedback_csv(
 def ingest_course_lectures(
     course_code: str,
     files: list[UploadFile] = File(...),
+    index_for_rag: bool = Query(default=True),
     container: AppContainer = Depends(get_container),
 ) -> dict[str, Any]:
     norm_code = normalize_course_code(course_code)
@@ -129,6 +130,8 @@ def ingest_course_lectures(
         )
 
     saved_paths: list[Path] = []
+    rag_indexed: list[dict[str, Any]] = []
+    rag_warning: str | None = None
     with tempfile.TemporaryDirectory() as tmp_dir:
         for upload in files:
             orig_name = Path(upload.filename or "lecture.pdf").name
@@ -145,6 +148,29 @@ def ingest_course_lectures(
             saved_paths.append(dest)
 
         profile = extract_course_lecture_profile(saved_paths)
+        if index_for_rag:
+            for saved in saved_paths:
+                try:
+                    res = container.rag_store.ingest_file(
+                        file_path=saved,
+                        scope="official",
+                        owner_id="admin",
+                        course_code=norm_code,
+                        display_file_name=saved.name,
+                        is_admin=True,
+                    )
+                    rag_indexed.append(
+                        {
+                            "document_id": res.document.document_id,
+                            "file_name": res.document.file_name,
+                            "chunks_count": res.document.chunks_count,
+                            "deduplicated": res.deduplicated,
+                        }
+                    )
+                except Exception as exc:
+                    rag_warning = (
+                        f"RAG indexing skipped for '{saved.name}': {exc.__class__.__name__}"
+                    )
 
     clf_input = f"{course.title_ar} {profile.extracted_text}"
     predicted_tracks = container.track_classifier.predict_tracks(clf_input)
@@ -178,6 +204,9 @@ def ingest_course_lectures(
             "topics": profile.topics,
             "brief_ar": profile.brief_ar,
             "predicted_tracks": predicted_tracks,
+            "rag_indexed": rag_indexed,
+            "rag_indexed_count": len(rag_indexed),
+            "rag_warning": rag_warning,
         },
     }
 

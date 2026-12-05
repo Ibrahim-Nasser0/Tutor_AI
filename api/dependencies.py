@@ -38,6 +38,10 @@ from opportunities.matcher import (
     StudentTrackPreferences,
 )
 from opportunities.trainer import train_opportunity_classifier
+from rag.llm_client import LLMGateway
+from rag.pipeline import RagPipeline
+from rag.quiz_generator import StudyPackGenerator
+from rag.vector_store import EmbeddingBackend, HybridLectureStore
 
 
 class ApiDomainError(Exception):
@@ -65,6 +69,11 @@ class AppContainer:
         artifacts_dir: Path | None = None,
         admin_token: str | None = None,
         seed_gold_opportunities: bool = True,
+        rag_store_dir: Path | None = None,
+        rag_embedder: EmbeddingBackend | None = None,
+        rag_llm: LLMGateway | None = None,
+        rag_max_upload_bytes: int | None = None,
+        rag_max_personal_docs_per_student: int | None = None,
     ) -> None:
         self.dataset_dir = Path(dataset_dir or SETTINGS.dataset_dir)
         self.opportunities_dir = Path(
@@ -76,6 +85,17 @@ class AppContainer:
             admin_token
             if admin_token is not None
             else os.getenv("STUDYSYNC_ADMIN_TOKEN")
+        )
+        if rag_store_dir is not None:
+            self.rag_store_dir = Path(rag_store_dir)
+        elif db_path is not None and Path(db_path) != SETTINGS.db_path:
+            self.rag_store_dir = self.db_path.parent / "rag_store"
+        else:
+            self.rag_store_dir = SETTINGS.rag_store_dir
+        self.rag_max_upload_bytes = (
+            rag_max_upload_bytes
+            if rag_max_upload_bytes is not None
+            else SETTINGS.rag_max_upload_bytes
         )
 
         self.repo = DatasetRepository(self.dataset_dir)
@@ -101,11 +121,23 @@ class AppContainer:
             self.repo, path=track_clf_path, save_artifact=True
         )
 
+        self.rag_store = HybridLectureStore(
+            store_dir=self.rag_store_dir,
+            embedder=rag_embedder,
+            max_personal_docs_per_student=rag_max_personal_docs_per_student,
+        )
+        self.rag_llm = rag_llm or LLMGateway()
+        self.rag_pipeline = RagPipeline(store=self.rag_store, llm=self.rag_llm)
+        self.study_pack_generator = StudyPackGenerator(
+            store=self.rag_store, llm=self.rag_llm
+        )
+
         self.intent_router = GuidedIntentRouter(
             repo=self.repo,
             store=self.store,
             recommender=self.recommender,
             rule_engine=self.rule_engine,
+            rag_pipeline=self.rag_pipeline,
         )
 
         self.opp_extractor = OpportunityExtractor()
