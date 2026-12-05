@@ -8,6 +8,13 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(BASE_DIR / ".env")
+except ImportError:
+    pass
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -32,6 +39,14 @@ class Settings:
     db_path: Path = Path(
         os.getenv("STUDYSYNC_DB_PATH", str(BASE_DIR / "tutor_feedback.db"))
     )
+    rag_store_dir: Path = Path(
+        os.getenv("STUDYSYNC_RAG_STORE_DIR", str(BASE_DIR / "rag_store"))
+    )
+    rag_embedding_model: str = os.getenv(
+        "STUDYSYNC_RAG_EMBED_MODEL", "intfloat/multilingual-e5-small"
+    )
+    rag_max_upload_bytes: int = 15 * 1024 * 1024
+    rag_max_personal_docs_per_student: int = 20
 
     # Bayesian smoothing and batch ML thresholds (AI_MODEL_IMPLEMENTATION_GUIDE.md Section 3.1)
     bayesian_prior_weight: float = 5.0

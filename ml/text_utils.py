@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 
 ARABIC_DIACRITICS_RE = re.compile(r"[\u064B-\u065F\u0670\u0640]")
 WHITESPACE_RE = re.compile(r"\s+")
@@ -12,7 +13,8 @@ def normalize_arabic_chars(text: str) -> str:
     """Unify Arabic letter variants (أ/إ/آ -> ا, ى -> ي, ة -> ه) and strip diacritics."""
     if not text:
         return ""
-    cleaned = ARABIC_DIACRITICS_RE.sub("", text)
+    cleaned = unicodedata.normalize("NFKC", text)
+    cleaned = ARABIC_DIACRITICS_RE.sub("", cleaned)
     cleaned = (
         cleaned.replace("أ", "ا")
         .replace("إ", "ا")
