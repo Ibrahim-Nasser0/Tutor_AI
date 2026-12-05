@@ -1,125 +1,302 @@
-# StudySync Tutor AI — Academic Advisor, ML Ranker & Schedule Engine
+# StudySync Tutor AI — Academic Advisor, ML Ranker & Bilingual Lecture RAG
 
-> **One-liner**: Zero-paid-LLM hybrid intelligence service for **Suez Canal University — Faculty of Science (Credit Hours)** combining a 100% deterministic academic bylaw & timetable clash engine with a self-improving ML recommender trained on lecture materials and Admin-approved student feedback.
+> **One-liner**: Hybrid AI backend for **Suez Canal University — Faculty of Science (Credit Hours)** combining a **100% deterministic academic bylaw & timetable clash engine** (Phase 1) with a **CPU-friendly bilingual Arabic/English Lecture RAG Tutor** supporting page citations, SSE streaming, Map-Reduce summarization, and structured MCQ/Flashcard generation (Phase 2).
 
 ---
 
-## Core Capabilities
+## Core Features
 
-| Module | What It Does | Approach |
+| Module | What It Does | Implementation |
 |---|---|---|
-| **Academic Rule Engine** | Credit caps (`146` total, `21`/`24`/`9` Summer), single vs. multi-prereq exceptions, graduation co-requisites, elective group quotas (`FACOP`, `UNOP`, `COOP4`) | 100% Deterministic Logic (`engine/rule_engine.py`) |
-| **Clash-Free Schedule Builder** | Detects day/hour overlaps (`09:00-18:00`) across `cs`, `stat_cs`, `math` S2 schedules and outputs StudySync-ready sessions | Interval Overlap Solver (`engine/clash_detector.py`) |
-| **Lecture Track Classifier** | Extracts topics, math/code density & maps courses to StudySync's **15 Canonical Career Tracks** | Python ETL + TF-IDF / Linear Classifier (`ml/track_classifier.py`) |
-| **Self-Improving Recommender** | Ranks electives by **GPA Boost**, **Track Focus**, or **Balanced**, decoupling `course_difficulty` from `doctor_strictness` | Cold-Start Lecture Priors + Admin-Approved Bayesian Smoothing + Periodic Batch Ranker (`ml/recommender.py`) |
-| **Guided Advisor Chat** | Answers bilingual (Arabic/English) course, bylaw, exam conduct, and track questions without paid LLM APIs | Arabic Normalizer + Intent/Entity Router (`chat/intent_router.py`) |
-| **Opportunity Classifier Pipeline** | Extracts & multi-label classifies external courses, trainings & internships onto the 15 tracks, deduplicates URLs, and matches alert preferences | Dedicated Multi-Label Classifier (`opportunities/classifier.py`) |
-| **Feedback Moderation Gate** | Collects Google Sheet CSV seeds & post-exam micro-feedback (`quiz`, `midterm`, `practical`, `oral`, `finalExam`) in `pending_review` until Admin approval | SQLite/DB Queue + Batch Sync (`feedback/moderation_store.py`) |
+| **Academic Rule Engine** | Enforces credit caps (`146` total, `21`/`24`/`9` Summer), single vs. multi-prereq exceptions, graduation co-requisites, and elective quotas (`FACOP`, `UNOP`, `COOP4`) | 100% Deterministic Logic (`engine/rule_engine.py`) |
+| **Clash-Free Schedule Solver** | Detects day/hour overlaps (`09:00–18:00`) across `cs`, `stat_cs`, and `math` S2 schedules and finds clash-free elective bundles | Interval Overlap Solver (`engine/clash_detector.py`) |
+| **Self-Improving Recommender** | Ranks electives by `gpa_boost`, `track_focus`, or `balanced`, decoupling course difficulty from instructor strictness | Cold-Start Priors + Admin-Approved Bayesian Smoothing + Ranker (`ml/recommender.py`) |
+| **Guided Advisor Chat (9 Intents)** | Answers 8 deterministic advisor intents (`bylaw_faq`, `exam_conduct`, `schedule_timing`, `prereq_eligibility`, `course_brief`, `easiest_electives`, `track_course_fit`, `career_track_advice`) + routes lecture explanations to the 9th intent (`lecture_rag_qa`) | Arabic Normalizer + Hybrid Router (`chat/intent_router.py`) |
+| **Bilingual Lecture RAG Tutor** | Ingests `.pdf`, `.pptx` (text, tables, speaker notes), `.txt`, `.md`; runs hybrid **ChromaDB (`FastEmbed ONNX`) + BM25 RRF** search with SQLite `rag_cache`, strict tenant isolation, `<lecture_context>` injection defense, and `Gemini -> Groq -> OpenRouter -> Extractive` fallback | Modular Pipeline (`rag/chunker.py`, `rag/vector_store.py`, `rag/llm_client.py`, `rag/pipeline.py`, `rag/quiz_generator.py`) |
+| **Career Opportunity Classifier** | Extracts text/HTML posts, deduplicates URLs & near-duplicate content, classifies into StudySync's **15 canonical career tracks**, and matches student alert preferences | Multi-Label Classifier (`opportunities/classifier.py`, `opportunities/deduplicator.py`) |
+| **Admin Moderation Gate** | Holds student feedback & Google Form CSV imports in `pending_review` until Admin approval before updating course posteriors or retraining models | SQLite Queue (`feedback/moderation_store.py`) |
 
 ---
 
 ## Quick Start (< 5 Minutes)
 
-### 1. Validate the Included Dataset
-```powershell
-python dataset/scripts/validate_dataset.py
-```
-Expected output: `DATASET VALIDATION PASSED!` (`124` master courses, `180` schedule sessions, `15` exam conduct rules, `44` gold + `1,364` silver opportunity samples).
-
-### 2. Create Environment & Install Starter Dependencies
+### 1. Create Environment & Install Dependencies (Windows PowerShell)
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install fastapi uvicorn pydantic scikit-learn pandas numpy joblib pymupdf python-pptx beautifulsoup4 pytest httpx
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 3. Build Order (Target Project File Tree)
-Follow [docs/AI_MODEL_IMPLEMENTATION_GUIDE.md](docs/AI_MODEL_IMPLEMENTATION_GUIDE.md) to implement modules in this exact structure:
+### 2. Configure Environment (`.env`)
+Create a `.env` file in the project root (automatically loaded by `config/settings.py`):
+```dotenv
+# LLM Providers for Lecture RAG (Phase 2)
+GEMINI_API_KEY=your_gemini_key_here
+GROQ_API_KEY=your_groq_key_here
+OPENROUTER_API_KEY=your_openrouter_key_here
+
+# Optional Admin API protection
+STUDYSYNC_ADMIN_TOKEN=your_secret_admin_token
+```
+> Only configure the keys you use; if all external LLM providers are unavailable or rate-limited (`429`), the RAG pipeline automatically falls back cleanly to deterministic **extractive** answers and quizzes with page citations.
+
+### 3. Validate Canonical Datasets & Run Tests
+```powershell
+.\.venv\Scripts\python.exe dataset/scripts/validate_dataset.py
+.\.venv\Scripts\python.exe -m pytest -v
+```
+Expected baseline:
+- `DATASET VALIDATION PASSED!` (`124` master courses, `180` S2 schedule sessions, `15` exam conduct rules, `44` gold + `1,364` silver opportunity samples).
+- `59 passed` across unit, pipeline, and FastAPI contract tests (tests run offline using `LocalHashEmbeddingBackend` and mock LLM adapters).
+
+### 4. Start the FastAPI Server
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --reload
+```
+Open Swagger UI at **http://127.0.0.1:8000/docs** (or health probe at **http://127.0.0.1:8000/health**).
+> On the very first real online RAG upload/query using `FastEmbedBackend`, `fastembed` downloads and caches `intfloat/multilingual-e5-small` (~180 MB RAM quantized ONNX model) automatically.
+
+---
+
+## Configuration
+
+| Environment Variable | Default | Purpose |
+|---|---|---|
+| `GEMINI_API_KEY` | *(unset)* | Primary LLM provider (`gemini-2.5-flash` via `google-genai`) |
+| `GROQ_API_KEY` | *(unset)* | First fallback LLM provider (`llama-3.3-70b-versatile` via `groq`) |
+| `OPENROUTER_API_KEY` | *(unset)* | Secondary fallback LLM provider via OpenRouter HTTP API |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Override primary Gemini model ID |
+| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Override Groq fallback model ID |
+| `OPENROUTER_MODEL` | `openrouter/free` | Override OpenRouter fallback model ID |
+| `RAG_LLM_TIMEOUT_SECONDS` | `30.0` | Timeout in seconds for Groq/OpenRouter HTTP calls |
+| `STUDYSYNC_RAG_STORE_DIR` | `./rag_store` | Directory holding `rag_meta.db` (SQLite) and `chroma/` vectors |
+| `STUDYSYNC_RAG_EMBED_MODEL` | `intfloat/multilingual-e5-small` | FastEmbed ONNX multilingual embedding model |
+| `STUDYSYNC_ADMIN_TOKEN` | *(unset)* | Token checked via `X-Admin-Token` or Bearer auth on `/api/v1/admin/*` |
+| `STUDYSYNC_DB_PATH` | `./tutor_feedback.db` | SQLite database for moderation, stats, priors, preferences & opportunities |
+| `STUDYSYNC_DATASET_DIR` | `./dataset/canonical` | Canonical bylaw, courses, plans, FAQs & schedule JSON directory |
+| `STUDYSYNC_OPPORTUNITIES_DATASET_DIR` | `./dataset/opportunities` | Seed & silver datasets for external track opportunities |
+| `STUDYSYNC_SURVEYS_DIR` | `./dataset/surveys` | Google Form guides & survey CSV templates |
+| `STUDYSYNC_ARTIFACTS_DIR` | `./artifacts` | Persisted `.joblib` ML models (`track_classifier.joblib`, `opportunity_classifier.joblib`, optional `ranker.joblib`) |
+
+Additional RAG safeguards configured in [config/settings.py](config/settings.py):
+- Max upload size: **`15 MB`** (`rag_max_upload_bytes`)
+- Max personal uploads per student: **`20` documents** (`rag_max_personal_docs_per_student`)
+- Hierarchical Map-Reduce threshold: triggered automatically above **`25` pages/chunks** (`RagPipeline.map_reduce_page_threshold`)
+
+---
+
+## API Reference
+
+### Authentication & Tenant Isolation
+- **Student Routes**: Pass `Authorization: Bearer <token>`. The token is SHA-256 hashed deterministically to `stu_<hash20>`.
+  - `POST /api/v1/feedback/courses` requires either `Authorization: Bearer <token>` or `student_id_hash` (`401 UNAUTHORIZED` if missing).
+  - `PATCH /api/v1/me/track-preferences` and `/api/v1/rag/*` isolate data strictly per resolved student ID (defaulting to `"me"` if unauthenticated). Student A can read `official` lectures and **only** Student A's `personal` uploads (`403 FORBIDDEN` on Student B's personal documents).
+- **Admin Routes (`/api/v1/admin/*`)**: When `STUDYSYNC_ADMIN_TOKEN` is set, requests must supply a matching `X-Admin-Token` or `Authorization: Bearer <token>` header (`403 FORBIDDEN` otherwise).
+
+### Endpoints Overview
+
+| Group | Method & Path | Description |
+|---|---|---|
+| **Health** | `GET /health` | Service health check |
+| **Advisor** | `GET /api/v1/advisor/programs` | List academic programs (`cs`, `stat_cs`, `math`), group quotas & coverage |
+| **Advisor** | `POST /api/v1/advisor/recommendations` | Eligible courses, credit cap checks, clash report & ranked electives (`?use_learned_ranker=false`) |
+| **Advisor** | `GET /api/v1/courses/{course_code}/intelligence` | Course stats, prerequisites, approved tips, lecture priors & S2 schedules (`?program_id=cs`) |
+| **Chat** | `POST /api/v1/advisor/chat` | Bilingual 9-intent router (`query`/`message`, optional `student`, `document_ids`, `language`) |
+| **Feedback** | `POST /api/v1/feedback/courses` | Submit course review into `pending_review` moderation queue (`201 Created`) |
+| **Opportunities** | `PATCH /api/v1/me/track-preferences` | Save student track selections and alert scope |
+| **Opportunities** | `GET /api/v1/tracks/opportunities` | List classified opportunities (`?track=ai_ml` or `?matched_only=true`) |
+| **Lecture RAG** | `POST /api/v1/rag/documents` | Upload personal `.pdf`/`.pptx`/`.txt`/`.md` lecture (`?course_code=CS301`) |
+| **Lecture RAG** | `GET /api/v1/rag/documents` | List authorized `official` + requester's `personal` documents (`?course_code=...&scope=...`) |
+| **Lecture RAG** | `GET /api/v1/rag/documents/{document_id}` | Fetch authorized lecture document metadata |
+| **Lecture RAG** | `DELETE /api/v1/rag/documents/{document_id}` | Delete student's own personal upload (or official lecture with valid `X-Admin-Token`) |
+| **Lecture RAG** | `POST /api/v1/rag/ask` | Grounded Q&A with mandatory slide/page citations, caching & hallucination guardrail |
+| **Lecture RAG** | `POST /api/v1/rag/ask/stream` | `text/event-stream` SSE streaming (`citations` -> `token` -> `done`) |
+| **Lecture RAG** | `POST /api/v1/rag/documents/{document_id}/summarize` | Cached lecture summary (`mode`: `"quick" \| "detailed" \| "exam_revision"`) |
+| **Lecture RAG** | `POST /api/v1/rag/documents/{document_id}/study-pack` | Structured 4-choice MCQs + Flashcards (`num_questions`, `num_flashcards`, `difficulty`) |
+| **Admin** | `GET /api/v1/admin/feedback` | List feedback queue (`?status=pending_review\|approved\|rejected\|all`) |
+| **Admin** | `PATCH /api/v1/admin/feedback/{feedback_id}` | Approve or reject feedback and recompute Bayesian posteriors |
+| **Admin** | `POST /api/v1/admin/feedback/import-csv` | Bulk import Google Sheet feedback CSV (ignores `sample_ignore`, enforces `pending_review`) |
+| **Admin** | `POST /api/v1/admin/courses/{course_code}/lectures-ingest` | Extract syllabus priors/topics and index official lectures into RAG (`?index_for_rag=true`) |
+| **Admin** | `POST /api/v1/admin/ml/retrain` | Retrain personalized course ranker (promoted only if rows >= threshold & NDCG@5 gate passes) |
+| **Admin** | `POST /api/v1/admin/opportunities/ingest` | Extract, deduplicate (`409` on duplicate), and classify external opportunity (`raw_text`/`html`/`source_url`) |
+| **Admin** | `POST /api/v1/admin/opportunities/retrain` | Retrain the 15-track external opportunities classifier |
+
+---
+
+### Request & Response Examples
+
+#### 1. Grounded Lecture Q&A (`POST /api/v1/rag/ask`)
+```bash
+curl -X POST "http://127.0.0.1:8000/api/v1/rag/ask" \
+  -H "Authorization: Bearer student-token-123" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "question": "اشرحلي خوارزمية البحث الثنائي من السلايدات",
+    "course_code": "CS301",
+    "language": "ar",
+    "top_k": 5
+  }'
+```
+Response:
+```json
+{
+  "success": true,
+  "data": {
+    "answer_ar": "خوارزمية Binary Search تعمل فقط على المصفوفات المرتبة بتعقيد O(log n) (ص 2).",
+    "citations": [
+      {
+        "document_id": "doc-a1b2c3d4e5f6",
+        "file_name": "cs301_week2.pptx",
+        "course_code": "CS301",
+        "page_or_slide_num": 2,
+        "section_title": "2. Binary Search",
+        "snippet": "Binary Search runs in O(log n) on sorted arrays...",
+        "score": 0.032787
+      }
+    ],
+    "provider_used": "gemini",
+    "cache_hit": false,
+    "grounded": true
+  }
+}
+```
+
+#### 2. Streaming Lecture Q&A (`POST /api/v1/rag/ask/stream`)
+Emits Server-Sent Events (`text/event-stream`) formatted cleanly for Flutter / web clients:
+```text
+event: citations
+data: {"citations": [{"document_id": "doc-a1b2c3d4e5f6", "page_or_slide_num": 2, ...}], "grounded": true}
+
+event: token
+data: {"text": "خوارزمية البحث الثنائي "}
+
+event: done
+data: {"answer_ar": "...", "provider_used": "gemini", "cache_hit": false, "grounded": true}
+```
+
+#### 3. Academic Advising Recommendation (`POST /api/v1/advisor/recommendations`)
+```bash
+curl -X POST "http://127.0.0.1:8000/api/v1/advisor/recommendations" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "program_id": "cs",
+    "level": 3,
+    "term_type": "regular",
+    "completed_credits": 76,
+    "passed_courses": ["MT103", "MT104", "MT231", "MT261", "MT263", "MT264"],
+    "chosen_courses": ["MT365", "MT367", "MT380"],
+    "goal": "track_focus",
+    "selected_tracks": ["ai_ml", "backend"]
+  }'
+```
+
+---
+
+### Standard Error Handling
+
+Every API failure returns a consistent StudySync error envelope:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "Requester 'stu_...' cannot access document 'doc-...'."
+  }
+}
+```
+
+| HTTP Status | Error `code` | Common Triggers |
+|---|---|---|
+| `400` | `BAD_REQUEST` / `OPPORTUNITY_FETCH_FAILED` / `RAG_STORE_ERROR` | Invalid UTF-8 CSV, empty multipart files, unreachable `source_url` |
+| `401` | `UNAUTHORIZED` | Malformed `Authorization: Bearer` header or missing auth on feedback submit |
+| `403` | `FORBIDDEN` | Invalid/missing `X-Admin-Token`, non-admin uploading `official` doc, Student A accessing/deleting Student B's personal file |
+| `404` | `COURSE_NOT_FOUND` / `PROGRAM_NOT_FOUND` / `FEEDBACK_NOT_FOUND` / `DOCUMENT_NOT_FOUND` | Unknown course code, unknown program ID, nonexistent feedback or RAG document ID |
+| `409` | `DUPLICATE_FEEDBACK` / `DUPLICATE_OPPORTUNITY` | Duplicate `(student, course, term, phase)` review or duplicate opportunity URL/content |
+| `413` | `PAYLOAD_TOO_LARGE` | Uploaded RAG lecture exceeds `15 MB` limit |
+| `422` | `VALIDATION_ERROR` | Invalid fields, blank RAG query, unsupported file extension, image-only empty PDF |
+| `429` | `RAG_QUOTA_EXCEEDED` | Student reached the `20` personal uploaded lecture limit |
+| `500` | `INTERNAL_SERVER_ERROR` | Unhandled server exception |
+
+---
+
+## Project Structure
 
 ```text
-Tutor_AI/
+Tutor AI/
 ├── README.md
+├── requirements.txt
+├── pytest.ini
 ├── docs/
-│   └── AI_MODEL_IMPLEMENTATION_GUIDE.md   # Full implementation blueprint, ML math & REST API contract
-├── dataset/
-│   ├── canonical/                         # Cleaned Single Source of Truth JSON files
-│   │   ├── bylaw_rules.json
-│   │   ├── courses_master.json
-│   │   ├── exam_rules.json
-│   │   ├── faq_regulations.json
-│   │   ├── opportunities_seed.json
-│   │   ├── program_plans.json
-│   │   └── term_schedules_s2_2026.json
-│   ├── opportunities/                     # Career Tracks & ML Opportunity datasets (Gold + Silver HF maps)
-│   │   ├── opportunities_gold_seed.json
-│   │   ├── opportunities_silver_train.jsonl
-│   │   ├── opportunities_dataset_summary.json
-│   │   └── track_skill_lexicon.json
-│   ├── surveys/                           # Google Form guide & CSV import templates
-│   │   ├── GOOGLE_FORM_GUIDE.md
-│   │   ├── form_dropdown_options_cs_stat_math.csv
-│   │   └── student_rating_survey_template.csv
-│   └── scripts/
-│       ├── build_opportunities_dataset.py
-│       └── validate_dataset.py
+│   ├── AI_MODEL_IMPLEMENTATION_GUIDE.md   # Phase 1 blueprint, ML math & REST contract
+│   └── StudySync_Tutor_AI_Summary.pdf
 ├── config/
-│   └── settings.py                        # Paths, Bayesian prior weight (m=5.0), min_batch_rows (500)
-├── engine/
-│   ├── __init__.py
-│   ├── schemas.py                         # Typed domain models (StudentContext, EligibilityItem, ClashReport)
-│   ├── dataset_loader.py                  # Loads & indexes dataset/canonical/*.json in memory
-│   ├── rule_engine.py                     # 8 deterministic Faculty of Science bylaw rules
-│   └── clash_detector.py                  # Slot collision check & clash-free timetable search
-├── ml/
-│   ├── __init__.py
-│   ├── track_taxonomy.py                  # Exact 15 StudySync canonical track slugs & seed keywords
-│   ├── lecture_extractor.py               # PDF/PPTX text extraction -> math/code/text ratios + priors
-│   ├── track_classifier.py                # Multi-label course -> 15 career track classifier
-│   ├── bayesian_aggregator.py             # Phase-weighted posterior updates (course vs doctor strictness)
-│   ├── recommender.py                     # Goal-based scoring (gpa_boost | track_focus | balanced)
-│   └── trainer.py                         # Scheduled batch LightGBM/Ridge ranker retrain + NDCG@5 gate
-├── chat/
-│   ├── __init__.py
-│   ├── arabic_normalizer.py               # Arabic char normalization & course code regex extractor
-│   └── intent_router.py                   # Intent classification + dataset-backed Arabic replies & chips
-├── feedback/
-│   ├── __init__.py
-│   ├── moderation_store.py                # Pending queue, uniqueness enforcement, Admin approval state
-│   └── csv_importer.py                    # Google Form/Sheet CSV ingestion -> pending_review
-├── opportunities/                         # Separate Model Pipeline for Career Tracks & External Opportunities
-│   ├── __init__.py
-│   ├── extractor.py                       # Cleans HTML/posts -> title, provider, kind, level, deadline, is_free
-│   ├── deduplicator.py                    # URL normalization + cosine/MinHash near-duplicate filtering
-│   ├── classifier.py                      # Dedicated 15-track multi-label classifier (threshold >= 0.60)
-│   ├── matcher.py                         # Filters by selected_tracks, alerts_enabled & alert_scope
-│   └── trainer.py                         # Trains opportunity_classifier.joblib on Gold + Silver HF datasets
+│   └── settings.py                        # Runtime settings, .env loader, Bayesian & RAG limits
+├── dataset/
+│   ├── canonical/                         # Bylaw, master courses, exam rules, FAQs, plans & S2 schedules
+│   ├── opportunities/                     # Seed & silver datasets + track skill lexicon
+│   ├── surveys/                           # Google Form guide & CSV import templates
+│   └── scripts/                           # Dataset build & validation scripts
+├── engine/                                # 100% deterministic academic rule & timetable solver
+│   ├── schemas.py
+│   ├── dataset_loader.py
+│   ├── rule_engine.py
+│   └── clash_detector.py
+├── ml/                                    # Priors, Bayesian smoothing, track classification & ranker
+│   ├── track_taxonomy.py
+│   ├── text_utils.py
+│   ├── lecture_extractor.py
+│   ├── track_classifier.py
+│   ├── bayesian_aggregator.py
+│   ├── recommender.py
+│   └── trainer.py
+├── chat/                                  # 9-intent Arabic/English advisor router
+│   ├── arabic_normalizer.py
+│   └── intent_router.py
+├── feedback/                              # SQLite Admin moderation queue & CSV importer
+│   ├── moderation_store.py
+│   └── csv_importer.py
+├── opportunities/                         # Career opportunity extraction, dedup, classification & matching
+│   ├── extractor.py
+│   ├── deduplicator.py
+│   ├── classifier.py
+│   ├── matcher.py
+│   └── trainer.py
+├── rag/                                   # Phase 2 Bilingual Lecture RAG subsystem
+│   ├── schemas.py
+│   ├── chunker.py
+│   ├── vector_store.py
+│   ├── llm_client.py
+│   ├── pipeline.py
+│   └── quiz_generator.py
 ├── api/
-│   ├── __init__.py
-│   ├── main.py                            # FastAPI app, CORS, standard StudySync error envelope handler
-│   ├── dependencies.py                    # Singleton DatasetLoader, ModerationStore, Recommender
-│   ├── dto.py                             # Pydantic request/response contracts matching Flutter client
+│   ├── main.py                            # FastAPI app, CORS & error handlers
+│   ├── dependencies.py                    # AppContainer, auth helpers & SQLite/RAG wiring
+│   ├── dto.py                             # Pydantic API request/response schemas
 │   └── routes/
-│       ├── advisor.py                     # /api/v1/advisor/programs, /recommendations, /courses/{code}/intelligence
-│       ├── chat.py                        # /api/v1/advisor/chat
-│       ├── feedback.py                    # /api/v1/feedback/courses
-│       ├── opportunities.py               # /api/v1/tracks/opportunities, /me/track-preferences
-│       └── admin.py                       # /api/v1/admin/feedback, /lectures-ingest, /opportunities/ingest, /ml/retrain
-├── artifacts/                             # Separate artifacts: course_track_clf.joblib, ranker.joblib, opportunity_classifier.joblib
-└── tests/
+│       ├── advisor.py
+│       ├── chat.py
+│       ├── rag.py
+│       ├── feedback.py
+│       ├── opportunities.py
+│       └── admin.py
+├── artifacts/                             # Trained .joblib artifacts
+└── tests/                                 # 59 unit, RAG pipeline & API contract tests
     ├── test_rule_engine.py
     ├── test_clash_detector.py
     ├── test_bayesian_aggregator.py
     ├── test_track_classifier.py
+    ├── test_recommender_and_trainer.py
     ├── test_opportunities_pipeline.py
-    ├── test_intent_router.py
     ├── test_moderation_store.py
+    ├── test_intent_router.py
+    ├── test_rag_pipeline.py
     └── test_api_contract.py
 ```
 
 ---
 
-## Key Rules Before Writing Any Model Code
+## Core Architectural Invariants
 
-1. **Never put ML in hard constraints**: Credit limits (`21` / `24` / `9`), prerequisite eligibility, and timetable overlaps must stay inside `engine/rule_engine.py` and `engine/clash_detector.py`.
-2. **Never bypass Admin moderation**: Unreviewed student ratings and Google Sheet imports ALWAYS enter `moderation_status = "pending_review"` and never touch `course_intelligence_stats` or training splits until `approved`.
-3. **Never change StudySync canonical track slugs**: Keep exact spelling (`ai_ml`, `backend`, `cybersecurity`, etc.) listed in Section 4 of [docs/AI_MODEL_IMPLEMENTATION_GUIDE.md](docs/AI_MODEL_IMPLEMENTATION_GUIDE.md).
+1. **Zero LLM in Hard Bylaw Constraints**: Credit limits (`21` / `24` / `9`), prerequisite eligibility, timetable overlap detection, and the 8 core chat advisor intents run strictly deterministically in `engine/` and `chat/` without calling any LLM.
+2. **Mandatory Admin Moderation**: Post-exam student reviews and CSV imports always start as `pending_review` and never affect `course_intelligence_stats` or ML training until explicitly approved via `PATCH /api/v1/admin/feedback/{feedback_id}`.
+3. **Strict Tenant Isolation & Prompt Security**: Personal RAG uploads belong exclusively to their resolved `owner_id`, retrieved chunks are isolated inside sanitized `<lecture_context>` XML blocks, and out-of-scope questions trigger the grounding guardrail without hallucination.
+4. **Canonical Track Taxonomy**: Keep all 15 StudySync track slugs unchanged across classifiers, recommender, and opportunities (`ml/track_taxonomy.py`).
