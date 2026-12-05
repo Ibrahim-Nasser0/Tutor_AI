@@ -18,6 +18,7 @@ from rag.llm_client import (
     LLMProviderError,
 )
 from rag.pipeline import REFUSAL_AR, RagPipeline, format_sse_event
+from rag.quiz_generator import StudyPackGenerator
 from rag.vector_store import (
     HybridLectureStore,
     LocalHashEmbeddingBackend,
@@ -721,3 +722,140 @@ def test_rag_pipeline_sse_streaming_events_and_fallback(tmp_path: Path) -> None:
         assert off_topic_events[-1][1]["provider_used"] == "guardrail"
         assert off_topic_events[-1][1]["grounded"] is False
         assert len(groq_ok.calls) == 1
+
+
+def test_study_pack_generator_llm_json_validation_and_cache(tmp_path: Path) -> None:
+    pptx_path = _create_bilingual_pptx(tmp_path / "cs301_quiz.pptx")
+    bad_json_provider = _FakeLLMProvider(
+        "gemini",
+        response_text='{"questions": [{"question": "bad", "options": ["A", "A", "A", "A"], "correct_index": 0, "explanation_ar": "x", "source_page": 1}]}',
+    )
+    good_json = """```json
+    {
+      "questions": [
+        {
+          "question": "ما التعقيد الزمني للوصول لعنصر في المصفوفة؟",
+          "options": ["O(1)", "O(n)", "O(log n)", "O(n^2)"],
+          "correct_index": 0,
+          "explanation_ar": "الوصول المباشر بالفهرس يأخذ وقتاً ثابتاً O(1) (ص 1).",
+          "source_page": 1
+        },
+        {
+          "question": "متى تعمل خوارزمية البحث الثنائي؟",
+          "options": ["البيانات العشوائية", "البيانات المرتبة فقط", "المصفوفات الفارغة", "النصوص فقط"],
+          "correct_index": 1,
+          "explanation_ar": "تعمل على المصفوفات المرتبة بتعقيد O(log n) (ص 99).",
+          "source_page": 99
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Binary Search Worst Case",
+          "back": "O(log n) على البيانات المرتبة",
+          "source_page": 3
+        }
+      ]
+    }
+    ```"""
+    groq_ok = _FakeLLMProvider("groq", response_text=good_json)
+
+    with HybridLectureStore(
+        store_dir=tmp_path / "rag_store",
+        embedder=LocalHashEmbeddingBackend(dim=256),
+    ) as store:
+        personal_doc = store.ingest_file(
+            file_path=pptx_path,
+            scope="personal",
+            owner_id="student-a",
+            course_code="CS301",
+        ).document
+
+        gen = StudyPackGenerator(
+            store=store,
+            llm=LLMGateway(providers=[bad_json_provider, groq_ok]),
+        )
+
+        # Validation guards reject invalid counts or difficulty cleanly.
+        with pytest.raises(RagValidationError):
+            gen.generate_study_pack(document_id=personal_doc.document_id, requester_id="student-a", num_questions=0)
+        with pytest.raises(RagValidationError):
+            gen.generate_study_pack(document_id=personal_doc.document_id, requester_id="student-a", difficulty="impossible")  # type: ignore[arg-type]
+
+        # Student B cannot generate StudyPack from Student A's personal document.
+        with pytest.raises(RagPermissionError):
+            gen.generate_study_pack(document_id=personal_doc.document_id, requester_id="student-b")
+
+        pack1 = gen.generate_study_pack(
+            document_id=personal_doc.document_id,
+            requester_id="student-a",
+            num_questions=2,
+            num_flashcards=1,
+            difficulty="medium",
+            language="ar",
+        )
+        assert pack1.cache_hit is False
+        # Primary gemini failed semantic uniqueness validation ("A","A","A","A"), so pipeline fell back to groq.
+        assert pack1.provider_used == "groq"
+        assert len(pack1.questions) == 2
+        assert all(len(q.options) == 4 for q in pack1.questions)
+        assert pack1.questions[0].file_name == "cs301_quiz.pptx"
+        # Out-of-bounds page 99 from LLM was clamped to max valid slide page (3).
+        assert pack1.questions[1].source_page == 3
+        assert len(pack1.flashcards) == 1
+        assert pack1.flashcards[0].source_page == 3
+        assert len(groq_ok.calls) == 1
+
+        # Second identical call hits SQLite rag_cache with zero extra LLM invocations.
+        pack2 = gen.generate_study_pack(
+            document_id=personal_doc.document_id,
+            requester_id="student-a",
+            num_questions=2,
+            num_flashcards=1,
+            difficulty="medium",
+            language="ar",
+        )
+        assert pack2.cache_hit is True
+        assert pack2.questions == pack1.questions
+        assert len(groq_ok.calls) == 1
+
+
+def test_study_pack_generator_extractive_offline_fallback(tmp_path: Path) -> None:
+    pptx_path = _create_bilingual_pptx(tmp_path / "cs301_offline_quiz.pptx")
+    down = _FakeLLMProvider("gemini", fail_with=LLMProviderError("gemini", "429"))
+
+    with HybridLectureStore(
+        store_dir=tmp_path / "rag_store",
+        embedder=LocalHashEmbeddingBackend(dim=128),
+    ) as store:
+        official_doc = store.ingest_file(
+            file_path=pptx_path,
+            scope="official",
+            owner_id="admin",
+            course_code="CS301",
+            is_admin=True,
+        ).document
+        gen = StudyPackGenerator(store=store, llm=LLMGateway(providers=[down]))
+
+        pack = gen.generate_study_pack(
+            document_id=official_doc.document_id,
+            requester_id="student-a",
+            num_questions=4,
+            num_flashcards=3,
+            language="ar",
+        )
+        assert pack.provider_used == "extractive"
+        assert pack.cache_hit is False
+        assert len(pack.questions) == 4
+        assert len(pack.flashcards) == 3
+        assert {q.correct_index for q in pack.questions} == {0, 1, 2, 3}
+        assert all(len(set(q.options)) == 4 for q in pack.questions)
+        assert all(1 <= q.source_page <= 3 for q in pack.questions)
+        # Offline fallback output must not be saved into rag_cache.
+        pack_again = gen.generate_study_pack(
+            document_id=official_doc.document_id,
+            requester_id="student-a",
+            num_questions=4,
+            num_flashcards=3,
+            language="ar",
+        )
+        assert pack_again.cache_hit is False

@@ -102,7 +102,15 @@ def _citations_from_chunks(chunks: Sequence[LectureChunk], limit: int = 12) -> l
     return citations
 
 
-def _format_chunks_xml(chunks: Sequence[LectureChunk]) -> str:
+def build_rag_cache_key(prefix: str, *parts: Any) -> str:
+    """Build a deterministic SHA-256 cache key for SQLite rag_cache."""
+    raw = json.dumps(parts, ensure_ascii=False, sort_keys=True)
+    digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:32]
+    return f"{prefix}:{digest}"
+
+
+def format_chunks_xml(chunks: Sequence[LectureChunk]) -> str:
+    """Wrap lecture chunks in XML context tags with tag-breakout sanitization."""
     blocks: list[str] = ["<lecture_context>"]
     for c in chunks:
         course_attr = c.course_code or "general"
@@ -117,6 +125,10 @@ def _format_chunks_xml(chunks: Sequence[LectureChunk]) -> str:
         )
     blocks.append("</lecture_context>")
     return "\n".join(blocks)
+
+
+def _format_chunks_xml(chunks: Sequence[LectureChunk]) -> str:
+    return format_chunks_xml(chunks)
 
 
 def _build_qa_prompts(
@@ -267,8 +279,7 @@ class RagPipeline:
     ) -> str:
         chunk_sig = sorted((item.chunk.chunk_id, item.chunk.text_hash) for item in retrieved)
         norm_q = " ".join(question.strip().lower().split())
-        digest = self._hash_key("ask", norm_q, language.lower(), chunk_sig)
-        return f"rag:ask:{digest}"
+        return build_rag_cache_key("rag:ask", norm_q, language.lower(), chunk_sig)
 
     def _summary_cache_key(
         self,
@@ -277,8 +288,9 @@ class RagPipeline:
         mode: SummaryMode,
         language: str,
     ) -> str:
-        digest = self._hash_key("summary", document_id, file_hash, mode, language.lower())
-        return f"rag:summary:{digest}"
+        return build_rag_cache_key(
+            "rag:summary", document_id, file_hash, mode, language.lower()
+        )
 
     def answer_question(
         self,

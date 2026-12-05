@@ -121,3 +121,93 @@ def test_all_8_intents_and_dataset_backed_responses(router: GuidedIntentRouter) 
     assert r_career.intent == "career_track_advice"
     assert r_career.detected_track_slug == "cybersecurity"
     assert len(r_career.data["skills"]) > 0
+
+
+def test_intent_9_lecture_rag_qa_preserves_deterministic_phase1_intents(
+    tmp_path: Path, repo: DatasetRepository
+) -> None:
+    from collections.abc import Iterator
+    from pptx import Presentation
+
+    from rag.llm_client import LLMGateway
+    from rag.pipeline import RagPipeline
+    from rag.vector_store import HybridLectureStore, LocalHashEmbeddingBackend
+
+    class _StubProvider:
+        name = "gemini"
+        model_name = "mock"
+
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def is_configured(self) -> bool:
+            return True
+
+        def generate(
+            self,
+            system_prompt: str,
+            user_prompt: str,
+            *,
+            temperature: float = 0.2,
+            max_tokens: int = 1200,
+            json_mode: bool = False,
+        ) -> str:
+            self.calls += 1
+            return "الشبكات العصبية Neural Networks تتعلم الأوزان عبر Backpropagation (ص 1)."
+
+        def stream(
+            self,
+            system_prompt: str,
+            user_prompt: str,
+            *,
+            temperature: float = 0.2,
+            max_tokens: int = 1200,
+        ) -> Iterator[str]:
+            yield "ok"
+
+    # Unbound router still classifies lecture_rag_qa gracefully without crashing.
+    plain_router = GuidedIntentRouter(repo=repo)
+    unbound_reply = plain_router.route("اشرحلي سلايد 1 في محاضرة الشبكات العصبية")
+    assert unbound_reply.intent == "lecture_rag_qa"
+    assert unbound_reply.data["rag_enabled"] is False
+
+    prs = Presentation()
+    slide = prs.slides.add_slide(prs.slide_layouts[1])
+    slide.shapes.title.text = "Neural Networks & Backpropagation"
+    slide.placeholders[1].text = "الشبكات العصبية تتعلم الأوزان عبر Backpropagation و Gradient Descent."
+    lecture_pptx = tmp_path / "mt387_nn_intro.pptx"
+    prs.save(str(lecture_pptx))
+
+    stub_llm = _StubProvider()
+    with HybridLectureStore(
+        store_dir=tmp_path / "rag_store",
+        embedder=LocalHashEmbeddingBackend(dim=256),
+    ) as rag_store:
+        rag_store.ingest_file(
+            file_path=lecture_pptx,
+            scope="official",
+            owner_id="admin",
+            course_code="MT387",
+            is_admin=True,
+        )
+        rag_pipeline = RagPipeline(store=rag_store, llm=LLMGateway(providers=[stub_llm]))
+        chat_router = GuidedIntentRouter(repo=repo, rag_pipeline=rag_pipeline)
+
+        # Deterministic Phase 1 queries MUST NOT trigger the LLM even when phrased with "اشرحلي" / "محاضرة".
+        assert chat_router.route("ميعاد محاضرة MT387 إمتى؟").intent == "schedule_timing"
+        assert chat_router.route("اشرحلي شروط الحذف والإضافة على برنامج ابن الهيثم").intent == "bylaw_faq"
+        assert chat_router.route("كلمني عن مادة MT387").intent == "course_brief"
+        assert stub_llm.calls == 0
+
+        # Intent #9 triggers RagPipeline cleanly with page citations.
+        rag_reply = chat_router.route(
+            "اشرحلي Backpropagation في سلايد 1 لمادة MT387",
+            requester_id="student-1",
+        )
+        assert rag_reply.intent == "lecture_rag_qa"
+        assert rag_reply.detected_course_code == "MT387"
+        assert rag_reply.data["rag_enabled"] is True
+        assert rag_reply.data["grounded"] is True
+        assert "Backpropagation" in rag_reply.answer_ar
+        assert any("mt387_nn_intro.pptx (ص 1)" in c for c in rag_reply.citations)
+        assert stub_llm.calls == 1

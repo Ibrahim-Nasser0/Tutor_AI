@@ -1,10 +1,14 @@
-"""Guided 8-intent bilingual advisor router backed by canonical datasets and ML."""
+"""Guided 9-intent bilingual advisor router (8 deterministic Phase 1 + lecture_rag_qa)."""
 
 from __future__ import annotations
 
 import json
 import re
-from typing import Any, Literal
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Any, Literal
+
+if TYPE_CHECKING:
+    from rag.pipeline import RagPipeline
 
 from pydantic import BaseModel, Field
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -37,6 +41,7 @@ IntentName = Literal[
     "bylaw_faq",
     "exam_conduct",
     "career_track_advice",
+    "lecture_rag_qa",
 ]
 
 INTENT_TRAINING_SAMPLES: dict[IntentName, list[str]] = {
@@ -89,6 +94,12 @@ INTENT_TRAINING_SAMPLES: dict[IntentName, list[str]] = {
         "ازاي اطور نفسي في تراك الموبايل او الامن السيبراني",
         "career track advice skills roadmap internships trainings",
     ],
+    "lecture_rag_qa": [
+        "اشرحلي خوارزمية البحث الثنائي من المحاضرة",
+        "لخصلي سلايد 2 و 3 في محاضرة CS301",
+        "تلخيص ملف المحاضرة واهم المعادلات في السلايدات",
+        "explain binary search complexity from lecture slides summarize",
+    ],
 }
 
 TRACK_ARABIC_ALIASES: dict[str, tuple[str, ...]] = {
@@ -139,6 +150,7 @@ class GuidedIntentRouter:
         store: ModerationStore | None = None,
         recommender: CourseRecommender | None = None,
         rule_engine: AcademicRuleEngine | None = None,
+        rag_pipeline: RagPipeline | None = None,
     ) -> None:
         self.repo = repo
         self.store = store
@@ -146,6 +158,7 @@ class GuidedIntentRouter:
         self.recommender = recommender or CourseRecommender(
             repo=repo, store=store, rule_engine=self.rule_engine
         )
+        self.rag_pipeline = rag_pipeline
         self._lexicon = self._safe_load_lexicon()
         self._gold_opps = self._safe_load_gold_opportunities()
         self._vectorizer, self._clf = self._train_fallback_intent_classifier()
@@ -246,22 +259,57 @@ class GuidedIntentRouter:
                     scores[intent] += weight
 
         _add("exam_conduct", ("لجنه", "امتحان", "موبايل", "مذكرات", "كارنيه", "غش", "مراقب", "توقيع", "exam", "cheating", "midterm", "final"))
-        _add("schedule_timing", ("ميعاد", "امتي", "جدول", "محاضره", "عملي", "سكشن", "قاعه", "مدرج", "تعارض", "الساعه", "schedule", "timing", "when", "room"))
+        _add("schedule_timing", ("ميعاد", "امتي", "جدول", "قاعه", "مدرج", "تعارض", "الساعه", "الاحد", "الاثنين", "الثلاثاء", "الاربعاء", "الخميس", "السبت", "schedule", "timing", "when", "room"))
+        _add("schedule_timing", ("عملي", "سكشن"), weight=2)
+        if any(normalize_chat_text(t).lower() in norm for t in ("ميعاد", "امتي", "جدول", "الساعه", "مدرج", "قاعه", "when", "schedule", "timing", "room")):
+            _add("schedule_timing", ("محاضره", "محاضرات", "lecture"), weight=3)
         _add("prereq_eligibility", ("متطلب", "راسب", "سقطت", "فتح", "مقفوله", "متطلبات", "تفتح", "ينفع اسجل", "اسجلها", "prereq", "prerequisite", "eligible", "blocked"))
         _add("easiest_electives", ("اسهل", "جي بي", "gpa", "درجات", "تقدير", "خفيفه", "easiest", "gpa_boost", "boost"))
         _add("bylaw_faq", ("ابن الهيثم", "حفظ", "استماره", "المرشد", "كم ساعه", "حد الساعات", "24 ساعه", "21 ساعه", "146", "حذف", "اضافه", "ايقاف القيد", "انسحاب", "اسبوع ثالث", "اسبوع سادس", "صيفي", "سمر", "9 ساعات", "مستوي اعلي", "لائحه", "bylaw"))
         _add("track_course_fit", ("تراك", "مواد", "اختياري", "مناسبه", "تنفع لتراك", "course", "elective", "fit"))
         _add("career_track_advice", ("مهارات", "ابدأ", "مسار", "تدريب", "منحه", "مشروعك", "شغل", "سوق", "فرص", "roadmap", "career", "internship", "skills", "advice"))
         _add("course_brief", ("نبذه", "محتوي", "تفاصيل", "كلمني عن", "ايه هي", "موضوعات", "صعوبه", "دكتور", "brief", "about", "syllabus", "topics"))
+        _add(
+            "lecture_rag_qa",
+            (
+                "سلايد", "سلايدات", "السلايد", "السلايدات", "شريحه", "شرائح",
+                "تلخيص", "ملخص", "لخص", "لخصلي", "اشرح", "اشرحلي",
+                "من المحاضره", "في المحاضره", "ملف المحاضره", "شرح درس",
+                "الفرق بين", "ما معني", "يعني ايه", "مذاكره",
+                "slide", "slides", "summarize", "explain", "flashcard",
+                "quiz me", "lecture notes", "according to the lecture",
+            ),
+            weight=4,
+        )
+
+        # Prevent generic "explain/summarize/اشرح/لخص" from overriding strong bylaw/exam/prereq/schedule queries
+        # unless explicit slide/lecture-file words are present.
+        has_explicit_slide_cue = any(
+            normalize_chat_text(cue).lower() in norm
+            for cue in (
+                "سلايد", "سلايدات", "شريحه", "شرائح",
+                "من المحاضره", "في المحاضره", "ملف المحاضره",
+                "slide", "slides", "flashcard", "lecture notes", "according to the lecture",
+            )
+        )
+        strong_phase1_max = max(
+            scores["bylaw_faq"],
+            scores["exam_conduct"],
+            scores["prereq_eligibility"],
+            scores["schedule_timing"],
+        )
+        if not has_explicit_slide_cue and strong_phase1_max >= 6:
+            scores["lecture_rag_qa"] = 0
 
         if course_code is not None:
-            scores["course_brief"] += 2
+            if scores["lecture_rag_qa"] == 0:
+                scores["course_brief"] += 2
             if track_slug is not None:
                 scores["track_course_fit"] += 4
         elif track_slug is not None:
             if any(k in norm for k in ("مواد", "ماده", "مقررات", "اختيار", "courses", "electives")):
                 scores["track_course_fit"] += 4
-            else:
+            elif scores["lecture_rag_qa"] == 0:
                 scores["career_track_advice"] += 4
 
         best_intent, best_score = max(scores.items(), key=lambda x: x[1])
@@ -277,15 +325,29 @@ class GuidedIntentRouter:
         self,
         query: str,
         student: StudentContext | None = None,
+        *,
+        requester_id: str | None = None,
+        document_ids: Sequence[str] | None = None,
+        language: str = "ar",
     ) -> ChatResponse:
-        """Analyze query, extract entities, and generate a dataset-backed Egyptian Arabic reply."""
+        """Analyze query, extract entities, and route deterministically (or to RAG for intent #9)."""
         valid_codes = set(self.repo.courses_by_code.keys())
         codes = extract_course_codes(query, valid_codes=valid_codes)
         course_code = codes[0] if codes else fuzzy_match_course_title(query, self.repo)
         track_slug = self.detect_track_slug(query)
         intent = self.classify_intent(query, course_code=course_code, track_slug=track_slug)
+        if document_ids:
+            intent = "lecture_rag_qa"
         program_id = self._detect_program_id(query, student)
 
+        if intent == "lecture_rag_qa":
+            return self._handle_lecture_rag_qa(
+                query=query,
+                course_code=course_code,
+                requester_id=requester_id or "anonymous_student",
+                document_ids=document_ids,
+                language=language,
+            )
         if intent == "course_brief":
             return self._handle_course_brief(course_code, track_slug)
         if intent == "easiest_electives":
@@ -301,6 +363,71 @@ class GuidedIntentRouter:
         if intent == "career_track_advice":
             return self._handle_career_track_advice(track_slug, student)
         return self._handle_bylaw_faq(query)
+
+    def _handle_lecture_rag_qa(
+        self,
+        *,
+        query: str,
+        course_code: str | None,
+        requester_id: str,
+        document_ids: Sequence[str] | None,
+        language: str,
+    ) -> ChatResponse:
+        if self.rag_pipeline is None:
+            return ChatResponse(
+                intent="lecture_rag_qa",
+                answer_ar=(
+                    "خدمة شرح وتلخيص المحاضرات غير مفعلة حالياً على الموجّه. "
+                    "استخدم مسارات `/api/v1/rag/*` أو اربط `rag_pipeline` للبحث في السلايدات."
+                ),
+                detected_course_code=course_code,
+                data={"rag_enabled": False},
+            )
+
+        rag_ans = self.rag_pipeline.answer_question(
+            question=query,
+            requester_id=requester_id,
+            course_code=course_code,
+            document_ids=document_ids,
+            language=language,
+        )
+        citation_labels = [
+            f"{c.file_name} (ص {c.page_or_slide_num})"
+            for c in rag_ans.citations
+        ]
+        quick_actions: list[ChatQuickAction] = []
+        if rag_ans.citations:
+            top_file = rag_ans.citations[0].file_name
+            quick_actions.append(
+                ChatQuickAction(
+                    label_ar=f"تلخيص {top_file[:24]}",
+                    query=f"لخصلي محتوى {top_file}",
+                    intent="lecture_rag_qa",
+                )
+            )
+        if course_code:
+            quick_actions.append(
+                ChatQuickAction(
+                    label_ar=f"تفاصيل مادة {course_code}",
+                    query=f"كلمني عن مادة {course_code}",
+                    intent="course_brief",
+                )
+            )
+
+        return ChatResponse(
+            intent="lecture_rag_qa",
+            answer_ar=rag_ans.answer_ar,
+            detected_course_code=course_code,
+            citations=citation_labels,
+            quick_actions=quick_actions,
+            data={
+                "rag_enabled": True,
+                "grounded": rag_ans.grounded,
+                "provider_used": rag_ans.provider_used,
+                "cache_hit": rag_ans.cache_hit,
+                "citations": [c.model_dump() for c in rag_ans.citations],
+            },
+        )
 
     def _course_stats(self, course_code: str):
         if self.store is not None:
